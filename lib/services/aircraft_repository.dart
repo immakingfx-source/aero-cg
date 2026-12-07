@@ -156,4 +156,33 @@ class AircraftRepository {
     final salt = rand.nextInt(1 << 20).toRadixString(36);
     return 'ac_${stamp}_$salt';
   }
+    /// Сохраняет весовую сводку для отчета
+  Future<void> saveWeightForReport(String aircraftId, String summary) async {
+    final data = await _store.read(_myFile);
+    final list = List<Map<String, dynamic>>.from(
+      ((data['aircrafts'] as List<dynamic>?) ?? const [])
+          .map((e) => Map<String, dynamic>.from(e as Map)),
+    );
+    final index = list.indexWhere((e) => e['id'] == aircraftId);
+    if (index >= 0) {
+      List<String> current = List<String>.from(list[index]['report_weights'] ?? []);
+      current.add(summary);
+      list[index]['report_weights'] = current;
+      data['aircrafts'] = list;
+      await _store.write(_myFile, data);
+    }
+  }
+
+  /// Читает весовую сводку для отчета
+  Future<List<String>> getWeightsForReport(String aircraftId) async {
+    final data = await _store.read(_myFile);
+    final list = (data['aircrafts'] as List<dynamic>?) ?? const [];
+    for (final e in list) {
+      final map = Map<String, dynamic>.from(e as Map);
+      if (map['id'] == aircraftId) {
+        return List<String>.from(map['report_weights'] ?? []);
+      }
+    }
+    return [];
+  }
 }

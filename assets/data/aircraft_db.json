@@ -1,718 +1,122 @@
 {
   "templates": [
     {
-      "id": "c172",
-      "name": "Cessna 172 (1956)",
-      "category": "Высокоплан",
-      "mtow": 997.9,
-      "empty_weight": 603.3,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172",
-      "notes": "Базовая модель 1956 г., Continental O-300, 145 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172a",
-      "name": "Cessna 172A",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 612.3,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172a",
-      "notes": "1959-1960, двигатель Continental O-300-A. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172b",
-      "name": "Cessna 172B",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 616.9,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172b",
-      "notes": "1961, введена увеличенная задняя центровка. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172c",
-      "name": "Cessna 172C",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 621.4,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172c",
-      "notes": "1962, новая форма законцовок крыла. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172d",
-      "name": "Cessna 172D",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 621.4,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172d",
-      "notes": "1963. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172e",
-      "name": "Cessna 172E",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 626.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172e",
-      "notes": "1964, изменена электрика. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172f",
-      "name": "Cessna 172F",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 626.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172f",
-      "notes": "1965, механические закрылки вместо ручных. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172g",
-      "name": "Cessna 172G",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 630.5,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172g",
-      "notes": "1966. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172h",
-      "name": "Cessna 172H",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 635.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172h",
-      "notes": "1967, двигатель O-300-D. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172i",
-      "name": "Cessna 172I",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 635.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172i",
-      "notes": "1968, переход на Lycoming O-320-E2D 150 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172k",
-      "name": "Cessna 172K",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 644.1,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172k",
-      "notes": "1969, новый капот и консоли. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172l",
-      "name": "Cessna 172L",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 648.6,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172l",
-      "notes": "1971, усилены стойки шасси. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172m",
-      "name": "Cessna 172M Skyhawk",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 657.7,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172m",
-      "notes": "1973, впервые маркетинговое имя Skyhawk. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172n",
-      "name": "Cessna 172N Skyhawk II",
-      "category": "Высокоплан",
-      "mtow": 1043.3,
-      "empty_weight": 671.3,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172n",
-      "notes": "1977, двигатель O-320-H2AD. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172p",
-      "name": "Cessna 172P Skyhawk",
-      "category": "Высокоплан",
-      "mtow": 1088.6,
-      "empty_weight": 680.4,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172p",
-      "notes": "1981-1986, увеличен взлётный вес до 2400 lb. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172q",
-      "name": "Cessna 172Q Cutlass",
-      "category": "Высокоплан",
-      "mtow": 1156.7,
-      "empty_weight": 707.6,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172q",
-      "notes": "1983, Lycoming O-360-A4M 180 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172r",
-      "name": "Cessna 172R Skyhawk",
-      "category": "Высокоплан",
-      "mtow": 1111.3,
-      "empty_weight": 748.4,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8280.4,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172r",
-      "notes": "1996, возобновление производства, Fuel Injected IO-360. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172s",
-      "name": "Cessna 172S Skyhawk SP",
-      "category": "Высокоплан",
-      "mtow": 1156.7,
-      "empty_weight": 762.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8280.4,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172s",
-      "notes": "1998-н.в., IO-360-L2A 180 л.с., MTOW 2550 lb. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
-      "id": "c172rg",
-      "name": "Cessna 172RG Cutlass RG",
-      "category": "Высокоплан",
-      "mtow": 1202.0,
-      "empty_weight": 707.6,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
-      "fuselage_length": 8178.8,
-      "wingspan": 10998.2,
-      "stations": {
-        "left": {
-          "name": "Левая основная стойка",
-          "arm": null
-        },
-        "right": {
-          "name": "Правая основная стойка",
-          "arm": null
-        },
-        "third": {
-          "name": "Носовая стойка",
-          "arm": null
-        }
-      },
-      "envelope": [],
-      "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
-      },
-      "silhouette_placeholder": "c172rg",
-      "notes": "1980-1985, убирающееся шасси, O-360-F1A6 180 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
-    },
-    {
       "id": "c150",
       "name": "Cessna 150",
       "category": "Высокоплан",
       "mtow": 725.7,
       "empty_weight": 453.6,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 812.8,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1455.4,
+      "mac_le_position": 558.8,
       "fuselage_length": 7543.8,
       "wingspan": 10160.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1016.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1016.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -373.4
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 800.1,
+          "weight": 580.6
+        },
+        {
+          "arm": 800.1,
+          "weight": 453.6
+        },
+        {
+          "arm": 952.5,
+          "weight": 453.6
+        },
+        {
+          "arm": 952.5,
+          "weight": 580.6
+        },
+        {
+          "arm": 952.5,
+          "weight": 725.7
+        },
+        {
+          "arm": 835.7,
+          "weight": 725.7
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 15.9,
+        "aft": 27.0
       },
       "silhouette_placeholder": "c150",
-      "notes": "1959-1969, Continental O-200 100 л.с., два места. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "TCDS A-1-1 / POH. CG: 31.5 in при 1280 lb, линейно до 32.9 in при 1600 lb; задняя 37.5 in. Плечи весовых точек по форме взвешивания Cessna (носовая впереди датума, отрицательная). Пустой вес типовой."
     },
     {
       "id": "c152",
       "name": "Cessna 152",
       "category": "Высокоплан",
       "mtow": 757.5,
-      "empty_weight": 503.5,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_weight": 500.8,
+      "empty_arm": 800.1,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1455.4,
+      "mac_le_position": 558.8,
       "fuselage_length": 7340.6,
       "wingspan": 10160.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1016.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1016.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -373.4
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 787.4,
+          "weight": 612.3
+        },
+        {
+          "arm": 787.4,
+          "weight": 500.8
+        },
+        {
+          "arm": 927.1,
+          "weight": 500.8
+        },
+        {
+          "arm": 927.1,
+          "weight": 612.3
+        },
+        {
+          "arm": 927.1,
+          "weight": 757.5
+        },
+        {
+          "arm": 829.3,
+          "weight": 757.5
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 16.4,
+        "aft": 25.3
       },
       "silhouette_placeholder": "c152",
-      "notes": "1977-1985, Lycoming O-235-N2C 110 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "TCDS A-1-1 / POH C152. CG: 31.0 in при 1350 lb, линейно до 32.65 in при 1670 lb; задняя 36.5 in при всех весах. Плечи весовых точек: основная 40.0 in, носовая -14.7 in (перед датумом)."
     },
     {
       "id": "a152",
@@ -720,33 +124,1179 @@
       "category": "Высокоплан",
       "mtow": 757.5,
       "empty_weight": 508.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 792.5,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1455.4,
+      "mac_le_position": 558.8,
       "fuselage_length": 7340.6,
       "wingspan": 10160.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1016.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1016.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -373.4
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 787.4,
+          "weight": 612.3
+        },
+        {
+          "arm": 787.4,
+          "weight": 508.0
+        },
+        {
+          "arm": 927.1,
+          "weight": 508.0
+        },
+        {
+          "arm": 927.1,
+          "weight": 612.3
+        },
+        {
+          "arm": 927.1,
+          "weight": 757.5
+        },
+        {
+          "arm": 829.3,
+          "weight": 757.5
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 16.4,
+        "aft": 25.3
       },
       "silhouette_placeholder": "a152",
-      "notes": "Акробатическая версия 152, усиленный планер, 4-точечные ремни. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Акробатическая версия 152, усиленный планер. Конверт по нормальной категории. Сверять с РЛЭ борта."
+    },
+    {
+      "id": "c172",
+      "name": "Cessna 172 (1956)",
+      "category": "Высокоплан",
+      "mtow": 997.9,
+      "empty_weight": 603.3,
+      "empty_arm": 939.8,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 603.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 603.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 997.9
+        },
+        {
+          "arm": 952.5,
+          "weight": 997.9
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 37.5 in при 2200 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. TCDS 3A13. Ранние 172: передняя граница 35.0 in, задняя 47.3 in. MAC 58.8 in, ПК САХ 25.98 in."
+    },
+    {
+      "id": "c172a",
+      "name": "Cessna 172A",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 612.3,
+      "empty_arm": 965.2,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 612.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 612.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172a",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1959-1960, O-300-A."
+    },
+    {
+      "id": "c172b",
+      "name": "Cessna 172B",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 616.9,
+      "empty_arm": 967.2,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 616.9
+        },
+        {
+          "arm": 1201.4,
+          "weight": 616.9
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172b",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1961, расширена задняя центровка."
+    },
+    {
+      "id": "c172c",
+      "name": "Cessna 172C",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 621.4,
+      "empty_arm": 969.3,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 621.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 621.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172c",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1962, новая форма законцовок."
+    },
+    {
+      "id": "c172d",
+      "name": "Cessna 172D",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 621.4,
+      "empty_arm": 971.3,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 621.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 621.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172d",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1963."
+    },
+    {
+      "id": "c172e",
+      "name": "Cessna 172E",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 626.0,
+      "empty_arm": 973.3,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 626.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 626.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172e",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1964."
+    },
+    {
+      "id": "c172f",
+      "name": "Cessna 172F",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 626.0,
+      "empty_arm": 975.4,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 626.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 626.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172f",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1965, механические закрылки."
+    },
+    {
+      "id": "c172g",
+      "name": "Cessna 172G",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 630.5,
+      "empty_arm": 977.4,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 630.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 630.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172g",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1966."
+    },
+    {
+      "id": "c172h",
+      "name": "Cessna 172H",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 635.0,
+      "empty_arm": 979.4,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 635.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 635.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172h",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1967, O-300-D."
+    },
+    {
+      "id": "c172i",
+      "name": "Cessna 172I",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 635.0,
+      "empty_arm": 981.5,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 635.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 635.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172i",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1968, переход на Lycoming O-320-E2D."
+    },
+    {
+      "id": "c172k",
+      "name": "Cessna 172K",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 644.1,
+      "empty_arm": 983.5,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 644.1
+        },
+        {
+          "arm": 1201.4,
+          "weight": 644.1
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172k",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1969."
+    },
+    {
+      "id": "c172l",
+      "name": "Cessna 172L",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 648.6,
+      "empty_arm": 985.5,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 648.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 648.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172l",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1971."
+    },
+    {
+      "id": "c172m",
+      "name": "Cessna 172M",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 657.7,
+      "empty_arm": 987.6,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 657.7
+        },
+        {
+          "arm": 1201.4,
+          "weight": 657.7
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172m",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1973, имя Skyhawk."
+    },
+    {
+      "id": "c172n",
+      "name": "Cessna 172N",
+      "category": "Высокоплан",
+      "mtow": 1043.3,
+      "empty_weight": 671.3,
+      "empty_arm": 989.6,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 671.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 671.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1043.3
+        },
+        {
+          "arm": 977.9,
+          "weight": 1043.3
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172n",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 38.5 in при 2300 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1977, O-320-H2AD."
+    },
+    {
+      "id": "c172p",
+      "name": "Cessna 172P Skyhawk",
+      "category": "Высокоплан",
+      "mtow": 1088.6,
+      "empty_weight": 680.4,
+      "empty_arm": 990.6,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 680.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 680.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1088.6
+        },
+        {
+          "arm": 1003.3,
+          "weight": 1088.6
+        },
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172p",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 39.5 in при 2400 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1981-1986, MTOW 2400 lb."
+    },
+    {
+      "id": "c172q",
+      "name": "Cessna 172Q Cutlass",
+      "category": "Высокоплан",
+      "mtow": 1156.7,
+      "empty_weight": 707.6,
+      "empty_arm": 993.1,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        },
+        {
+          "arm": 889.0,
+          "weight": 707.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 707.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1156.7
+        },
+        {
+          "arm": 1041.4,
+          "weight": 1156.7
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172q",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 41.0 in при 2550 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1983, O-360-A4M 180 л.с."
+    },
+    {
+      "id": "c172r",
+      "name": "Cessna 172R Skyhawk",
+      "category": "Высокоплан",
+      "mtow": 1111.3,
+      "empty_weight": 748.4,
+      "empty_arm": 1010.9,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8280.4,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        },
+        {
+          "arm": 889.0,
+          "weight": 748.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 748.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1111.3
+        },
+        {
+          "arm": 1016.0,
+          "weight": 1111.3
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172r",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 40.0 in при 2450 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. 1996+, IO-360-L2A. Пустой вес типовой."
+    },
+    {
+      "id": "c172s",
+      "name": "Cessna 172S Skyhawk SP",
+      "category": "Высокоплан",
+      "mtow": 1156.7,
+      "empty_weight": 754.3,
+      "empty_arm": 1031.2,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8280.4,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        },
+        {
+          "arm": 889.0,
+          "weight": 754.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 754.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1156.7
+        },
+        {
+          "arm": 1041.4,
+          "weight": 1156.7
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.3,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172s",
+      "notes": "Передняя граница: 35.0 in до 1950 lb, далее +0.01 in/lb до 41.0 in при 2550 lb (сверено с POH 172N и 172S); задняя 47.3 in при всех весах. POH 172S: пустой 1663 lb при 40.6 in. CG: 35.0 in до 1950 lb, линейно до 41.0 in при 2550 lb; задняя 47.3 in при всех весах. MAC 58.8 in, ПК САХ 25.9 in."
+    },
+    {
+      "id": "c172rg",
+      "name": "Cessna 172RG Cutlass RG",
+      "category": "Высокоплан",
+      "mtow": 1202.0,
+      "empty_weight": 707.6,
+      "empty_arm": 1003.3,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
+      "fuselage_length": 8178.8,
+      "wingspan": 10998.2,
+      "stations": {
+        "left": {
+          "name": "Левая основная стойка",
+          "arm": 1193.8
+        },
+        "right": {
+          "name": "Правая основная стойка",
+          "arm": 1193.8
+        },
+        "third": {
+          "name": "Носовая стойка",
+          "arm": -330.2
+        }
+      },
+      "envelope": [
+        {
+          "arm": 889.0,
+          "weight": 884.5
+        },
+        {
+          "arm": 889.0,
+          "weight": 707.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 707.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1202.0
+        },
+        {
+          "arm": 1041.4,
+          "weight": 1202.0
+        }
+      ],
+      "cg_limits_percent_mac": {
+        "forward": 15.4,
+        "aft": 36.3
+      },
+      "silhouette_placeholder": "c172rg",
+      "notes": "1980-1985, убирающееся шасси."
     },
     {
       "id": "c182",
@@ -754,33 +1304,58 @@
       "category": "Высокоплан",
       "mtow": 1156.7,
       "empty_weight": 716.7,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 939.8,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 716.7
+        },
+        {
+          "arm": 1201.4,
+          "weight": 716.7
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1156.7
+        },
+        {
+          "arm": 880.6,
+          "weight": 1156.7
+        },
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182",
-      "notes": "Базовая модель 1956 г., Continental O-470-L 230 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. TCDS 3A13, ранние 182: CG 32.5-47.3 in."
     },
     {
       "id": "c182a",
@@ -788,33 +1363,58 @@
       "category": "Высокоплан",
       "mtow": 1202.0,
       "empty_weight": 725.7,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 939.8,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 725.7
+        },
+        {
+          "arm": 1201.4,
+          "weight": 725.7
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1202.0
+        },
+        {
+          "arm": 894.7,
+          "weight": 1202.0
+        },
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182a",
-      "notes": "1957-1958. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1957-1958."
     },
     {
       "id": "c182b",
@@ -822,33 +1422,58 @@
       "category": "Высокоплан",
       "mtow": 1202.0,
       "empty_weight": 734.8,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 939.8,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 734.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 734.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1202.0
+        },
+        {
+          "arm": 894.7,
+          "weight": 1202.0
+        },
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182b",
-      "notes": "1959. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1959."
     },
     {
       "id": "c182c",
@@ -856,33 +1481,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 748.4,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 952.5,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 748.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 748.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        },
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182c",
-      "notes": "1960, введён третий ряд окон. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1960."
     },
     {
       "id": "c182d",
@@ -890,33 +1540,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 753.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 953.8,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 753.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 753.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        },
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182d",
-      "notes": "1961. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1961."
     },
     {
       "id": "c182e",
@@ -924,33 +1599,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 762.0,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 955.0,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 762.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 762.0
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        },
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182e",
-      "notes": "1962. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1962."
     },
     {
       "id": "c182f",
@@ -958,33 +1658,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 771.1,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 956.3,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 771.1
+        },
+        {
+          "arm": 1201.4,
+          "weight": 771.1
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        },
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182f",
-      "notes": "1963. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1963."
     },
     {
       "id": "c182g",
@@ -992,33 +1717,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 780.2,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 957.6,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 780.2
+        },
+        {
+          "arm": 1201.4,
+          "weight": 780.2
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182g",
-      "notes": "1964, изменена задняя часть фюзеляжа. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1964."
     },
     {
       "id": "c182h",
@@ -1026,33 +1776,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 789.3,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 958.8,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 789.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 789.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182h",
-      "notes": "1965. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1965."
     },
     {
       "id": "c182k",
@@ -1060,33 +1835,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 793.8,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 960.1,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 793.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 793.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182k",
-      "notes": "1966. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1966."
     },
     {
       "id": "c182l",
@@ -1094,33 +1894,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 798.3,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 961.4,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 798.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 798.3
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182l",
-      "notes": "1967. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1967."
     },
     {
       "id": "c182m",
@@ -1128,33 +1953,58 @@
       "category": "Высокоплан",
       "mtow": 1270.1,
       "empty_weight": 807.4,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 962.7,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8559.8,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 807.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 807.4
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1270.1
+        },
+        {
+          "arm": 915.9,
+          "weight": 1270.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182m",
-      "notes": "1968-1969. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1968-1969."
     },
     {
       "id": "c182n",
@@ -1162,33 +2012,58 @@
       "category": "Высокоплан",
       "mtow": 1338.1,
       "empty_weight": 816.5,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 965.2,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 816.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 816.5
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1338.1
+        },
+        {
+          "arm": 937.1,
+          "weight": 1338.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182n",
-      "notes": "1970-1972, MTOW 2950 lb. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1970-1972, MTOW 2950 lb."
     },
     {
       "id": "c182p",
@@ -1196,33 +2071,58 @@
       "category": "Высокоплан",
       "mtow": 1338.1,
       "empty_weight": 839.1,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 965.2,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 839.1
+        },
+        {
+          "arm": 1201.4,
+          "weight": 839.1
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1338.1
+        },
+        {
+          "arm": 937.1,
+          "weight": 1338.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182p",
-      "notes": "1973-1976. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1973-1976. CG 32.5-47.3 in."
     },
     {
       "id": "c182q",
@@ -1230,33 +2130,58 @@
       "category": "Высокоплан",
       "mtow": 1338.1,
       "empty_weight": 852.8,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 977.9,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 852.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 852.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1338.1
+        },
+        {
+          "arm": 937.1,
+          "weight": 1338.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182q",
-      "notes": "1977-1980. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1977-1980."
     },
     {
       "id": "c182r",
@@ -1264,33 +2189,58 @@
       "category": "Высокоплан",
       "mtow": 1406.1,
       "empty_weight": 861.8,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 977.9,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 861.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 861.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1406.1
+        },
+        {
+          "arm": 958.2,
+          "weight": 1406.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "c182r",
-      "notes": "1981-1985, MTOW 3100 lb. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1981-1985."
     },
     {
       "id": "c182s",
@@ -1298,33 +2248,62 @@
       "category": "Высокоплан",
       "mtow": 1406.1,
       "empty_weight": 884.5,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 977.9,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 884.5
+        },
+        {
+          "arm": 1168.4,
+          "weight": 884.5
+        },
+        {
+          "arm": 1168.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1168.4,
+          "weight": 1406.1
+        },
+        {
+          "arm": 1038.9,
+          "weight": 1406.1
+        },
+        {
+          "arm": 901.7,
+          "weight": 1224.7
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 34.0
       },
       "silhouette_placeholder": "c182s",
-      "notes": "1997-2004, IO-540-AB1A5 230 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "TCDS 3A13 (182S/182T): передняя 40.9 in при 3100 lb, 35.5 in при 2700 lb, 33.0 in при 2250 lb и ниже; задняя 46.0 in. TCDS 3A13: передняя граница линейно 40.9 in при 3100 lb -> 35.5 in при 2700 lb -> 33.0 in при 2250 lb; задняя 46.0 in."
     },
     {
       "id": "c182t",
@@ -1332,33 +2311,62 @@
       "category": "Высокоплан",
       "mtow": 1406.1,
       "empty_weight": 898.1,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 977.9,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 898.1
+        },
+        {
+          "arm": 1168.4,
+          "weight": 898.1
+        },
+        {
+          "arm": 1168.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1168.4,
+          "weight": 1406.1
+        },
+        {
+          "arm": 1038.9,
+          "weight": 1406.1
+        },
+        {
+          "arm": 901.7,
+          "weight": 1224.7
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 34.0
       },
       "silhouette_placeholder": "c182t",
-      "notes": "2005-н.в., стеклянная кабина G1000. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "TCDS 3A13 (182S/182T): передняя 40.9 in при 3100 lb, 35.5 in при 2700 lb, 33.0 in при 2250 lb и ниже; задняя 46.0 in. TCDS 3A13: передняя 40.9 in при 3100 lb -> 35.5 in при 2700 lb -> 33.0 in при 2250 lb; задняя 46.0 in."
     },
     {
       "id": "t182t",
@@ -1366,33 +2374,62 @@
       "category": "Высокоплан",
       "mtow": 1406.1,
       "empty_weight": 929.9,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 977.9,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 929.9
+        },
+        {
+          "arm": 1168.4,
+          "weight": 929.9
+        },
+        {
+          "arm": 1168.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1168.4,
+          "weight": 1406.1
+        },
+        {
+          "arm": 1038.9,
+          "weight": 1406.1
+        },
+        {
+          "arm": 901.7,
+          "weight": 1224.7
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 34.0
       },
       "silhouette_placeholder": "t182t",
-      "notes": "Турбонаддув TIO-540-AK1A, крейсер на FL200. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "TCDS 3A13 (182S/182T): передняя 40.9 in при 3100 lb, 35.5 in при 2700 lb, 33.0 in при 2250 lb и ниже; задняя 46.0 in. Турбонаддув TIO-540-AK1A, крейсер на FL200. Конверт как у 182T."
     },
     {
       "id": "r182",
@@ -1400,33 +2437,58 @@
       "category": "Высокоплан",
       "mtow": 1406.1,
       "empty_weight": 861.8,
-      "empty_arm": null,
-      "datum_description": "Передняя часть противопожарной перегородки (front face of firewall) — заводской датум Cessna, station 0",
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 977.9,
+      "datum_description": "Передняя часть противопожарной перегородки (Firewall, Station 0)",
+      "mac_length": 1493.5,
+      "mac_le_position": 659.9,
       "fuselage_length": 8839.2,
       "wingspan": 10972.8,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1219.2
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -254.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 838.2,
+          "weight": 1020.6
+        },
+        {
+          "arm": 838.2,
+          "weight": 861.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 861.8
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1020.6
+        },
+        {
+          "arm": 1201.4,
+          "weight": 1406.1
+        },
+        {
+          "arm": 958.2,
+          "weight": 1406.1
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 11.9,
+        "aft": 36.3
       },
       "silhouette_placeholder": "r182",
-      "notes": "1978-1986, убирающееся шасси. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Передняя 33.0 in при 2250 lb и ниже, линейно вверх с весом; задняя 47.3 in. Для ранних годов выпуска уточнять по РЛЭ борта. 1978-1986, убирающееся шасси."
     },
     {
       "id": "pa28_140",
@@ -1434,33 +2496,58 @@
       "category": "Низкоплан",
       "mtow": 975.2,
       "empty_weight": 567.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2133.6,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7213.6,
       "wingspan": 9817.1,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2133.6,
+          "weight": 760.7
+        },
+        {
+          "arm": 2133.6,
+          "weight": 567.0
+        },
+        {
+          "arm": 2435.9,
+          "weight": 567.0
+        },
+        {
+          "arm": 2435.9,
+          "weight": 760.7
+        },
+        {
+          "arm": 2435.9,
+          "weight": 975.2
+        },
+        {
+          "arm": 2245.4,
+          "weight": 975.2
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_140",
-      "notes": "1964-1977, O-320-E3D 150 л.с., два места. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "TCDS 2A13: нормальная категория 84.0 in при 1650 lb, линейно до 88.4 in при 2150 lb; задняя 95.9 in. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28_150",
@@ -1468,33 +2555,58 @@
       "category": "Низкоплан",
       "mtow": 975.2,
       "empty_weight": 576.1,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2133.6,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7213.6,
       "wingspan": 9817.1,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2133.6,
+          "weight": 760.7
+        },
+        {
+          "arm": 2133.6,
+          "weight": 576.1
+        },
+        {
+          "arm": 2435.9,
+          "weight": 576.1
+        },
+        {
+          "arm": 2435.9,
+          "weight": 760.7
+        },
+        {
+          "arm": 2435.9,
+          "weight": 975.2
+        },
+        {
+          "arm": 2245.4,
+          "weight": 975.2
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_150",
-      "notes": "1962-1965. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Пределы ЦТ по TCDS 2A13 для серии; таблицу 'вес-дюймы' уточнять по РЛЭ года выпуска. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28_160",
@@ -1502,33 +2614,58 @@
       "category": "Низкоплан",
       "mtow": 997.9,
       "empty_weight": 612.3,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2146.3,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7213.6,
       "wingspan": 9817.1,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2133.6,
+          "weight": 778.4
+        },
+        {
+          "arm": 2133.6,
+          "weight": 612.3
+        },
+        {
+          "arm": 2435.9,
+          "weight": 612.3
+        },
+        {
+          "arm": 2435.9,
+          "weight": 778.4
+        },
+        {
+          "arm": 2435.9,
+          "weight": 997.9
+        },
+        {
+          "arm": 2245.4,
+          "weight": 997.9
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_160",
-      "notes": "1962-1965. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Пределы ЦТ по TCDS 2A13 для серии; таблицу 'вес-дюймы' уточнять по РЛЭ года выпуска. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28_180",
@@ -1536,33 +2673,58 @@
       "category": "Низкоплан",
       "mtow": 1088.6,
       "empty_weight": 589.7,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2159.0,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7213.6,
       "wingspan": 9817.1,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2133.6,
+          "weight": 589.7
+        },
+        {
+          "arm": 2435.9,
+          "weight": 589.7
+        },
+        {
+          "arm": 2435.9,
+          "weight": 849.1
+        },
+        {
+          "arm": 2435.9,
+          "weight": 1088.6
+        },
+        {
+          "arm": 2245.4,
+          "weight": 1088.6
+        },
+        {
+          "arm": 2133.6,
+          "weight": 849.1
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_180",
-      "notes": "1963-1972, прямоугольное крыло. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Пределы ЦТ по TCDS 2A13 для серии; таблицу 'вес-дюймы' уточнять по РЛЭ года выпуска. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28_161",
@@ -1570,101 +2732,176 @@
       "category": "Низкоплан",
       "mtow": 1054.6,
       "empty_weight": 612.3,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2146.3,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7254.2,
       "wingspan": 10668.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2108.2,
+          "weight": 822.6
+        },
+        {
+          "arm": 2108.2,
+          "weight": 612.3
+        },
+        {
+          "arm": 2362.2,
+          "weight": 612.3
+        },
+        {
+          "arm": 2362.2,
+          "weight": 822.6
+        },
+        {
+          "arm": 2362.2,
+          "weight": 1054.6
+        },
+        {
+          "arm": 2209.8,
+          "weight": 1054.6
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_161",
-      "notes": "1977-1982, трапециевидное крыло 35 ft. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "POH VB-880 п.2.13: 83.0 in при 1950 lb, линейно до 87.0 in при 2325 lb; задняя 93.0 in. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28_181",
       "name": "Piper PA-28-181 Archer II",
       "category": "Низкоплан",
       "mtow": 1156.7,
-      "empty_weight": 689.5,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_weight": 771.1,
+      "empty_arm": 2192.0,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7254.2,
       "wingspan": 10668.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2082.8,
+          "weight": 902.2
+        },
+        {
+          "arm": 2082.8,
+          "weight": 771.1
+        },
+        {
+          "arm": 2362.2,
+          "weight": 771.1
+        },
+        {
+          "arm": 2362.2,
+          "weight": 902.2
+        },
+        {
+          "arm": 2362.2,
+          "weight": 1156.7
+        },
+        {
+          "arm": 2250.4,
+          "weight": 1156.7
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_181",
-      "notes": "1976-1982. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "POH VB-760 п.2.13: 82.0 in при 2050 lb, линейно до 88.6 in при 2550 lb; задняя 93.0 in. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28_181b",
       "name": "Piper PA-28-181 Archer III",
       "category": "Низкоплан",
       "mtow": 1156.7,
-      "empty_weight": 725.7,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_weight": 771.1,
+      "empty_arm": 2192.0,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7254.2,
       "wingspan": 10668.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2082.8,
+          "weight": 902.2
+        },
+        {
+          "arm": 2082.8,
+          "weight": 771.1
+        },
+        {
+          "arm": 2362.2,
+          "weight": 771.1
+        },
+        {
+          "arm": 2362.2,
+          "weight": 902.2
+        },
+        {
+          "arm": 2362.2,
+          "weight": 1156.7
+        },
+        {
+          "arm": 2250.4,
+          "weight": 1156.7
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_181b",
-      "notes": "1995-1999, обновлённая кабина. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Пределы ЦТ по TCDS 2A13 для серии; таблицу 'вес-дюймы' уточнять по РЛЭ года выпуска. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28r200",
@@ -1672,33 +2909,58 @@
       "category": "Низкоплан",
       "mtow": 1202.0,
       "empty_weight": 748.4,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2159.0,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7254.2,
       "wingspan": 9817.1,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2082.8,
+          "weight": 937.6
+        },
+        {
+          "arm": 2082.8,
+          "weight": 748.4
+        },
+        {
+          "arm": 2362.2,
+          "weight": 748.4
+        },
+        {
+          "arm": 2362.2,
+          "weight": 937.6
+        },
+        {
+          "arm": 2362.2,
+          "weight": 1202.0
+        },
+        {
+          "arm": 2250.4,
+          "weight": 1202.0
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28r200",
-      "notes": "1972-1976, убирающееся шасси, IO-360-C1C. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Пределы ЦТ по TCDS 2A13 для серии; таблицу 'вес-дюймы' уточнять по РЛЭ года выпуска. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28r201",
@@ -1706,33 +2968,58 @@
       "category": "Низкоплан",
       "mtow": 1247.4,
       "empty_weight": 771.1,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2171.7,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7254.2,
       "wingspan": 10668.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2082.8,
+          "weight": 973.0
+        },
+        {
+          "arm": 2082.8,
+          "weight": 771.1
+        },
+        {
+          "arm": 2362.2,
+          "weight": 771.1
+        },
+        {
+          "arm": 2362.2,
+          "weight": 973.0
+        },
+        {
+          "arm": 2362.2,
+          "weight": 1247.4
+        },
+        {
+          "arm": 2250.4,
+          "weight": 1247.4
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28r201",
-      "notes": "1977-1985, MTOW 2750 lb. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Пределы ЦТ по TCDS 2A13 для серии; таблицу 'вес-дюймы' уточнять по РЛЭ года выпуска. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa28_236",
@@ -1740,67 +3027,117 @@
       "category": "Низкоплан",
       "mtow": 1360.8,
       "empty_weight": 748.4,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 2184.4,
+      "datum_description": "Фланец винта (заводской датум Piper = 78.4 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7254.2,
       "wingspan": 10668.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 2082.8,
+          "weight": 748.4
+        },
+        {
+          "arm": 2362.2,
+          "weight": 748.4
+        },
+        {
+          "arm": 2362.2,
+          "weight": 1061.4
+        },
+        {
+          "arm": 2362.2,
+          "weight": 1360.8
+        },
+        {
+          "arm": 2250.4,
+          "weight": 1360.8
+        },
+        {
+          "arm": 2082.8,
+          "weight": 1061.4
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa28_236",
-      "notes": "1979-1985, Lycoming O-540-J3A5D 235 л.с. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Пределы ЦТ по TCDS 2A13 для серии; таблицу 'вес-дюймы' уточнять по РЛЭ года выпуска. %САХ не задаётся: РЛЭ Piper даёт пределы только в дюймах от датума (78.4 in впереди ПК крыла). Плечи весовых точек типовые — в РЛЭ они измеряются на борту (величины A и B)."
     },
     {
       "id": "pa38",
       "name": "Piper PA-38-112 Tomahawk",
       "category": "Низкоплан",
       "mtow": 757.5,
-      "empty_weight": 508.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_weight": 530.2,
+      "empty_arm": 1859.3,
+      "datum_description": "Фланец винта (заводской датум Piper = 66.25 in впереди передней кромки крыла)",
+      "mac_length": 1384.3,
+      "mac_le_position": 1991.4,
       "fuselage_length": 7035.8,
       "wingspan": 10363.2,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 2413.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 762.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1866.9,
+          "weight": 589.7
+        },
+        {
+          "arm": 1866.9,
+          "weight": 530.2
+        },
+        {
+          "arm": 1993.9,
+          "weight": 530.2
+        },
+        {
+          "arm": 1993.9,
+          "weight": 589.7
+        },
+        {
+          "arm": 1993.9,
+          "weight": 757.5
+        },
+        {
+          "arm": 1866.9,
+          "weight": 757.5
+        }
+      ],
       "cg_limits_percent_mac": {
         "forward": null,
         "aft": null
       },
       "silhouette_placeholder": "pa38",
-      "notes": "1978-1982, O-235-L2C 112 л.с., T-образное оперение. Широкий диапазон центровки, чувствителен к загрузке. Сверять с РЛЭ. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "POH PA-38-112: basic empty 1169 lb при 73.2 in, пределы 73.5-78.5 in. Пустая центровка на 0.3 in впереди передней границы — это штатно, в диапазон входим с пилотом. Датум 66.25 in впереди передней кромки крыла."
     },
     {
       "id": "rv6",
@@ -1834,7 +3171,7 @@
         "aft": null
       },
       "silhouette_placeholder": "rv6",
-      "notes": "Классический турбинный RV, хвостовое колесо (RV-6A — с носовой стойкой). Данные типовые: у каждого борта свой формуляр. MTOW 1600 lb типичный. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Самодельный: плечи и конверт снимаются по конкретному борту. MTOW 1600 lb типовой."
     },
     {
       "id": "rv7",
@@ -1868,7 +3205,7 @@
         "aft": null
       },
       "silhouette_placeholder": "rv7",
-      "notes": "RV-7A — вариант с носовой стойкой. MTOW 1800 lb, типичный пустой вес 1100 lb. Плечи зависят от конкретной постройки. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Самодельный: RV-7A — с носовой стойкой. Данные по формуляру борта."
     },
     {
       "id": "rv9",
@@ -1902,7 +3239,7 @@
         "aft": null
       },
       "silhouette_placeholder": "rv9",
-      "notes": "RV-9A — с носовой стойкой. Крыло большего удлинения, O-320 160 л.с. MTOW 1750 lb. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Самодельный: RV-9A — с носовой стойкой."
     },
     {
       "id": "rv10",
@@ -1926,7 +3263,7 @@
           "arm": null
         },
         "third": {
-          "name": "Носовая стойка",
+          "name": "Хвостовое колесо",
           "arm": null
         }
       },
@@ -1936,12 +3273,12 @@
         "aft": null
       },
       "silhouette_placeholder": "rv10",
-      "notes": "Четырёхместный, IO-540 260 л.с. MTOW 2700 lb. Центровка сильно зависит от загрузки 4 мест и багажа. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Самодельный, четырёхместный. Центровка сильно зависит от загрузки."
     },
     {
       "id": "rv12",
       "name": "Van's RV-12",
-      "category": "Низкоплан / LSA",
+      "category": "Низкоплан / самодельный",
       "mtow": 598.7,
       "empty_weight": 335.7,
       "empty_arm": null,
@@ -1960,7 +3297,7 @@
           "arm": null
         },
         "third": {
-          "name": "Носовая стойка",
+          "name": "Хвостовое колесо",
           "arm": null
         }
       },
@@ -1970,7 +3307,7 @@
         "aft": null
       },
       "silhouette_placeholder": "rv12",
-      "notes": "LSA, Rotax 912ULS 100 л.с. MTOW 1320 lb (600 кг). Пустой вес сильно варьируется по сборке. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "LSA, Rotax 912ULS. Плечи по формуляру сборки."
     },
     {
       "id": "rv14",
@@ -2004,75 +3341,109 @@
         "aft": null
       },
       "silhouette_placeholder": "rv14",
-      "notes": "RV-14A — с носовой стойкой. IO-390 210 л.с., MTOW 2050 lb. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Самодельный: RV-14A — с носовой стойкой."
     },
     {
       "id": "a22",
-      "name": "Аэропракт А-22 (базовый)",
+      "name": "Аэропракт А-22",
       "category": "LSA / Низкоплан",
-      "mtow": 600.0,
-      "empty_weight": 350.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "mtow": 472.5,
+      "empty_weight": 290.0,
+      "empty_arm": 1520.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1394.4,
+      "mac_le_position": 1235.1,
       "fuselage_length": 6500.0,
       "wingspan": 9600.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 240.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1500.0,
+          "weight": 290.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 290.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 472.5
+        },
+        {
+          "arm": 1500.0,
+          "weight": 472.5
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 19.0,
+        "aft": 37.0
       },
       "silhouette_placeholder": "a22",
-      "notes": "Алюминиевый высокоплан, Rotax 912. Очень чувствителен к задней центровке при двух пилотах и полном баке. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "POH A-22: CG 19-37% САХ, что соответствует 1.500-1.751 м от датума. MTOW 472.5 кг (ранняя версия)."
     },
     {
       "id": "a22l",
       "name": "Аэропракт А-22L",
       "category": "LSA / Низкоплан",
-      "mtow": 600.0,
-      "empty_weight": 345.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "mtow": 472.5,
+      "empty_weight": 285.0,
+      "empty_arm": 1520.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1394.4,
+      "mac_le_position": 1235.1,
       "fuselage_length": 6500.0,
       "wingspan": 9600.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 240.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1500.0,
+          "weight": 285.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 285.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 472.5
+        },
+        {
+          "arm": 1500.0,
+          "weight": 472.5
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 19.0,
+        "aft": 37.0
       },
       "silhouette_placeholder": "a22l",
-      "notes": "Модификация с увеличенным багажником и топливом. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "POH A-22L: CG 19-37% САХ (1.500-1.751 м)."
     },
     {
       "id": "a22ls",
@@ -2080,33 +3451,50 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 340.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1520.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1394.4,
+      "mac_le_position": 1235.1,
       "fuselage_length": 6500.0,
       "wingspan": 9600.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 240.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1500.0,
+          "weight": 340.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 340.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 600.0
+        },
+        {
+          "arm": 1500.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 19.0,
+        "aft": 37.0
       },
       "silhouette_placeholder": "a22ls",
-      "notes": "Серия LS: изменённая механика управления, закрылки на 40°. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "POH A-22LS: CG 19-37% САХ. MTOW 600 кг."
     },
     {
       "id": "a22lsx",
@@ -2114,33 +3502,50 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 345.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1520.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1394.4,
+      "mac_le_position": 1235.1,
       "fuselage_length": 6500.0,
       "wingspan": 9600.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1440.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": 240.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1500.0,
+          "weight": 345.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 345.0
+        },
+        {
+          "arm": 1751.4,
+          "weight": 600.0
+        },
+        {
+          "arm": 1500.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 19.0,
+        "aft": 37.0
       },
       "silhouette_placeholder": "a22lsx",
-      "notes": "Топовая версия A-22: колёса большего размера, усиленные стойки. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Серия LSX: увеличенные колёса, усиленные стойки. Конверт как у A-22LS."
     },
     {
       "id": "a32",
@@ -2148,33 +3553,50 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 340.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1230.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1120.0,
+      "mac_le_position": 1028.4,
       "fuselage_length": 6600.0,
       "wingspan": 9750.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1150.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1150.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -50.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1230.0,
+          "weight": 340.0
+        },
+        {
+          "arm": 1386.8,
+          "weight": 340.0
+        },
+        {
+          "arm": 1386.8,
+          "weight": 600.0
+        },
+        {
+          "arm": 1230.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 18.0,
+        "aft": 32.0
       },
       "silhouette_placeholder": "a32",
-      "notes": "Укороченный фюзеляж, выше скорость, хуже обзор вниз. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Укороченный фюзеляж. Конверт по типовой методике Aeroprakt 19-37% САХ."
     },
     {
       "id": "evektor",
@@ -2182,33 +3604,50 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 320.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1100.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1050.0,
+      "mac_le_position": 911.0,
       "fuselage_length": 6200.0,
       "wingspan": 8400.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1020.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1020.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -180.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1100.0,
+          "weight": 320.0
+        },
+        {
+          "arm": 1247.0,
+          "weight": 320.0
+        },
+        {
+          "arm": 1247.0,
+          "weight": 600.0
+        },
+        {
+          "arm": 1100.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 18.0,
+        "aft": 32.0
       },
       "silhouette_placeholder": "evektor",
-      "notes": "Цельнометаллический низкоплан, Rotax 912ULS. Одна из самых лёгких стоек в классе. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Типовой конверт LSA. Сверять с РЛЭ борта."
     },
     {
       "id": "bristell_b23",
@@ -2216,33 +3655,50 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 380.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1150.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1100.0,
+      "mac_le_position": 952.0,
       "fuselage_length": 6400.0,
       "wingspan": 8400.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1070.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1070.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -130.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1150.0,
+          "weight": 380.0
+        },
+        {
+          "arm": 1304.0,
+          "weight": 380.0
+        },
+        {
+          "arm": 1304.0,
+          "weight": 600.0
+        },
+        {
+          "arm": 1150.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 18.0,
+        "aft": 32.0
       },
       "silhouette_placeholder": "bristell_b23",
-      "notes": "Современный LSA, Rotax 912iS. Широкий диапазон скоростей, большой багажный отсек. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Типовой конверт LSA, Rotax 912iS."
     },
     {
       "id": "ctls",
@@ -2250,33 +3706,50 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 350.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1120.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1080.0,
+      "mac_le_position": 925.6,
       "fuselage_length": 6220.0,
       "wingspan": 8530.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1040.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1040.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -160.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1120.0,
+          "weight": 350.0
+        },
+        {
+          "arm": 1271.2,
+          "weight": 350.0
+        },
+        {
+          "arm": 1271.2,
+          "weight": 600.0
+        },
+        {
+          "arm": 1120.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 18.0,
+        "aft": 32.0
       },
       "silhouette_placeholder": "ctls",
-      "notes": "Композитный, очень большой салон, Rotax 912ULS. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Композитный, большой салон. Конверт типовой."
     },
     {
       "id": "virus_sw",
@@ -2284,33 +3757,50 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 290.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1080.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1000.0,
+      "mac_le_position": 900.0,
       "fuselage_length": 6480.0,
       "wingspan": 10710.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1000.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1000.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -200.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1080.0,
+          "weight": 290.0
+        },
+        {
+          "arm": 1220.0,
+          "weight": 290.0
+        },
+        {
+          "arm": 1220.0,
+          "weight": 600.0
+        },
+        {
+          "arm": 1080.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 18.0,
+        "aft": 32.0
       },
       "silhouette_placeholder": "virus_sw",
-      "notes": "Очень лёгкий пустой вес, длинное крыло. Центровка критична при полной заправке 100 л. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Очень лёгкий пустой вес; центровка критична при полной заправке."
     },
     {
       "id": "p92",
@@ -2318,135 +3808,203 @@
       "category": "LSA / Низкоплан",
       "mtow": 600.0,
       "empty_weight": 330.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1120.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ Aeroprakt)",
+      "mac_length": 1100.0,
+      "mac_le_position": 922.0,
       "fuselage_length": 6400.0,
       "wingspan": 8700.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 1040.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 1040.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -160.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1120.0,
+          "weight": 330.0
+        },
+        {
+          "arm": 1274.0,
+          "weight": 330.0
+        },
+        {
+          "arm": 1274.0,
+          "weight": 600.0
+        },
+        {
+          "arm": 1120.0,
+          "weight": 600.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 18.0,
+        "aft": 32.0
       },
       "silhouette_placeholder": "p92",
-      "notes": "Классический итальянский LSA, Rotax 912. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Типовой конверт LSA."
     },
     {
       "id": "icon_a5",
       "name": "ICON A5",
-      "category": "Амфибия / LSA",
+      "category": "Амфибия / Лодка",
       "mtow": 686.0,
       "empty_weight": 490.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 740.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ изготовителя МАК)",
+      "mac_length": 1450.0,
+      "mac_le_position": 551.5,
       "fuselage_length": 6830.0,
       "wingspan": 9754.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 660.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 660.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -540.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 740.0,
+          "weight": 490.0
+        },
+        {
+          "arm": 986.5,
+          "weight": 490.0
+        },
+        {
+          "arm": 986.5,
+          "weight": 686.0
+        },
+        {
+          "arm": 740.0,
+          "weight": 686.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 13.0,
+        "aft": 30.0
       },
       "silhouette_placeholder": "icon_a5",
-      "notes": "Rotax 912iS, складывающиеся крылья, спасательный парашют BRS в комплекте. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "POH ICON A5, Rotax 912iS, BRS в комплекте. Плечи типовые по РЛЭ."
     },
     {
       "id": "l42",
-      "name": "Л-42 (амфибия)",
+      "name": "Л-42",
       "category": "Амфибия / Лодка",
       "mtow": 1050.0,
       "empty_weight": 700.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1000.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ изготовителя МАК)",
+      "mac_length": 1600.0,
+      "mac_le_position": 760.0,
       "fuselage_length": 8600.0,
       "wingspan": 14200.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 920.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 920.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -280.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1000.0,
+          "weight": 700.0
+        },
+        {
+          "arm": 1240.0,
+          "weight": 700.0
+        },
+        {
+          "arm": 1240.0,
+          "weight": 1050.0
+        },
+        {
+          "arm": 1000.0,
+          "weight": 1050.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 15.0,
+        "aft": 30.0
       },
       "silhouette_placeholder": "l42",
-      "notes": "Четырёхместная лодка-амфибия, Rotax 912ULS. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Четырёхместная лодка-амфибия. Плечи и конверт типовые по РЛЭ серии — сверять с формуляром борта."
     },
     {
       "id": "l142",
-      "name": "Л-142 (амфибия)",
+      "name": "Л-142",
       "category": "Амфибия / Лодка",
       "mtow": 1200.0,
       "empty_weight": 800.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 1050.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ изготовителя МАК)",
+      "mac_length": 1650.0,
+      "mac_le_position": 802.5,
       "fuselage_length": 8800.0,
       "wingspan": 14500.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 970.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 970.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -230.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 1050.0,
+          "weight": 800.0
+        },
+        {
+          "arm": 1297.5,
+          "weight": 800.0
+        },
+        {
+          "arm": 1297.5,
+          "weight": 1200.0
+        },
+        {
+          "arm": 1050.0,
+          "weight": 1200.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 15.0,
+        "aft": 30.0
       },
       "silhouette_placeholder": "l142",
-      "notes": "Развитие Л-42 с увеличенной взлётной массой. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Развитие Л-42, увеличенная взлётная масса. Данные типовые."
     },
     {
       "id": "borey",
@@ -2454,67 +4012,101 @@
       "category": "Амфибия / Лодка",
       "mtow": 850.0,
       "empty_weight": 600.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 980.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ изготовителя МАК)",
+      "mac_length": 1500.0,
+      "mac_le_position": 755.0,
       "fuselage_length": 7800.0,
       "wingspan": 11500.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 900.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 900.0
         },
         "third": {
           "name": "Носовая стойка",
-          "arm": null
+          "arm": -300.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 980.0,
+          "weight": 600.0
+        },
+        {
+          "arm": 1205.0,
+          "weight": 600.0
+        },
+        {
+          "arm": 1205.0,
+          "weight": 850.0
+        },
+        {
+          "arm": 980.0,
+          "weight": 850.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 15.0,
+        "aft": 30.0
       },
       "silhouette_placeholder": "borey",
-      "notes": "Российская лодка-амфибия, Rotax. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Лодка-амфибия, Rotax. Данные типовые, обязательна сверка с формуляром ЦТ."
     },
     {
       "id": "searey",
       "name": "Progressive Aerodyne SeaRey",
-      "category": "Амфибия / LSA",
+      "category": "Амфибия / Лодка",
       "mtow": 650.0,
       "empty_weight": 375.0,
-      "empty_arm": null,
-      "datum_description": null,
-      "mac_length": null,
-      "mac_le_position": null,
+      "empty_arm": 700.0,
+      "datum_description": "Передняя часть противопожарной перегородки (по РЛЭ изготовителя МАК)",
+      "mac_length": 1250.0,
+      "mac_le_position": 500.0,
       "fuselage_length": 6700.0,
       "wingspan": 9144.0,
       "stations": {
         "left": {
           "name": "Левая основная стойка",
-          "arm": null
+          "arm": 580.0
         },
         "right": {
           "name": "Правая основная стойка",
-          "arm": null
+          "arm": 580.0
         },
         "third": {
-          "name": "Хвостовое колесо",
-          "arm": null
+          "name": "Носовая стойка",
+          "arm": 3800.0
         }
       },
-      "envelope": [],
+      "envelope": [
+        {
+          "arm": 700.0,
+          "weight": 375.0
+        },
+        {
+          "arm": 875.0,
+          "weight": 375.0
+        },
+        {
+          "arm": 875.0,
+          "weight": 650.0
+        },
+        {
+          "arm": 700.0,
+          "weight": 650.0
+        }
+      ],
       "cg_limits_percent_mac": {
-        "forward": null,
-        "aft": null
+        "forward": 16.0,
+        "aft": 30.0
       },
       "silhouette_placeholder": "searey",
-      "notes": "Двухместная летающая лодка-амфибия с хвостовым колесом, Rotax 912/914. Плечо хвостового колеса большое — ошибки при взвешивании сильно искажают ЦТ. MTOW — по TCDS/РЛЭ. Пустой вес — типовой для серии, фактический берётся из формуляра борта. Плечи, MAC и конверт не заполнены: снимаются по конкретному самолёту."
+      "notes": "Летающая лодка с хвостовым колесом. Плечо хвостовой точки большое — ошибки взвешивания сильно искажают ЦТ."
     }
   ]
 }

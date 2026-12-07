@@ -75,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
               title: 'Парк пуст',
               subtitle:
                   'Добавьте борт из базы шаблонов или создайте «Неизвестный борт» '
-                  'и откалибруйте его по фото.',
+                  'и откалибруйте его вручную.',
               action: ('Добавить борт', _openAddSheet),
             );
           }
@@ -138,7 +138,7 @@ class _AircraftTile extends StatelessWidget {
               SizedBox(
                 width: 92,
                 child: SilhouettePlaceholder(
-                  templateId: aircraft.templateId,
+                  templateId: aircraft.templateId, // ИСПРАВЛЕНО: передаем ID для картинки
                   height: 72,
                   compact: true,
                 ),
@@ -251,7 +251,8 @@ class _AddAircraftSheetState extends State<_AddAircraftSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final templates = widget.vm.templates;
+    // Фильтруем список от 'unknown', чтобы не было дубля с кнопкой
+    final templates = widget.vm.templates.where((t) => t.id != 'unknown').toList();
 
     return Padding(
       padding: EdgeInsets.only(
@@ -277,7 +278,61 @@ class _AddAircraftSheetState extends State<_AddAircraftSheet> {
           const SizedBox(height: 4),
           const Text('Выберите тип из базы или создайте «неизвестный»',
               style: TextStyle(fontSize: 13, color: AppColors.silverDim)),
+          const SizedBox(height: 12),
+
+          // Кнопка «Неизвестный борт» наверху
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(color: AppColors.amber.withValues(alpha: 0.7)),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              icon: const Icon(Icons.add_circle_outline, color: AppColors.amber),
+              label: const Text(
+                'СОЗДАТЬ НЕИЗВЕСТНЫЙ БОРТ (РУЧНОЙ ВВОД)',
+                style: TextStyle(
+                  color: AppColors.amber,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
+              onPressed: () {
+                final unknownT = AircraftTemplate(
+                  id: 'unknown',
+                  name: 'Неизвестный борт',
+                  category: 'Ручной ввод',
+                  mtow: 0,
+                  emptyWeight: 0,
+                  emptyArm: 0,
+                  datumDescription: 'Задаётся вручную',
+                  macLength: 0,
+                  macLePosition: 0,
+                  fuselageLength: 0,
+                  wingspan: 0,
+                  left: const StationSpec(name: 'Левая', arm: 0),
+                  right: const StationSpec(name: 'Правая', arm: 0),
+                  third: const StationSpec(name: 'Нос', arm: 0),
+                  envelope: const [],
+                  cgLimitForward: 0,
+                  cgLimitAft: 100,
+                  silhouettePlaceholder: 'Неизвестный борт',
+                  notes: '',
+                );
+                setState(() => _selected = unknownT);
+              },
+            ),
+          ),
+          
           const SizedBox(height: 16),
+          const Text('Или выберите из базы:',
+              style: TextStyle(fontSize: 12, color: AppColors.silverDim)),
+          const SizedBox(height: 8),
+
+          // Основной список
           SizedBox(
             height: 210,
             child: ListView.separated(
@@ -302,11 +357,8 @@ class _AddAircraftSheetState extends State<_AddAircraftSheet> {
                     child: Row(
                       children: [
                         Icon(
-                          t.id == 'unknown'
-                              ? Icons.help_outline
-                              : Icons.airplanemode_active,
-                          color:
-                              selected ? AppColors.neon : AppColors.silverDim,
+                          Icons.airplanemode_active,
+                          color: selected ? AppColors.neon : AppColors.silverDim,
                           size: 20,
                         ),
                         const SizedBox(width: 10),
@@ -319,9 +371,7 @@ class _AddAircraftSheetState extends State<_AddAircraftSheet> {
                                       fontSize: 15,
                                       fontWeight: FontWeight.w700)),
                               Text(
-                                t.id == 'unknown'
-                                    ? 'Плечи вводятся в мастере калибровки'
-                                    : 'MTOW ${t.mtow.toStringAsFixed(0)} кг · ${t.category}',
+                                'MTOW ${t.mtow.toStringAsFixed(0)} кг · ${t.category}',
                                 style: const TextStyle(
                                     fontSize: 12, color: AppColors.silverDim),
                               ),

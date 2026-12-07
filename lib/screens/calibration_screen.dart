@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/my_aircraft.dart';
 import '../services/aircraft_repository.dart';
-import '../theme/app_theme.dart';
+import '../theme/app_theme.dart'; // Добавлен импорт для цветов
 
 class CalibrationScreen extends StatefulWidget {
   final MyAircraft aircraft;
@@ -12,6 +12,7 @@ class CalibrationScreen extends StatefulWidget {
 }
 
 class _CalibrationScreenState extends State<CalibrationScreen> {
+  String _selectedSilhouette = 'unknown'; // Для выбора картинки
   final _repo = AircraftRepository();
   
   // Контроллеры для ввода
@@ -29,6 +30,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     _rightArm = TextEditingController(text: widget.aircraft.right.arm.toString());
     _noseArm = TextEditingController(text: widget.aircraft.third.arm.toString());
     _datumDesc = TextEditingController(text: widget.aircraft.datumDescription);
+    _selectedSilhouette = widget.aircraft.silhouettePlaceholder;
   }
 
   @override
@@ -48,6 +50,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
       right: widget.aircraft.right.copyWith(arm: double.tryParse(_rightArm.text) ?? 0),
       third: widget.aircraft.third.copyWith(arm: double.tryParse(_noseArm.text) ?? 0),
       datumDescription: _datumDesc.text,
+      silhouettePlaceholder: _selectedSilhouette,
       armSource: 'Введено вручную',
       calibrated: true,
     );
@@ -62,13 +65,43 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ручная калибровка')),
+      appBar: AppBar(title: const Text('Замеры')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const Text('Введите реальные расстояния (плечи) от точки отсчета (Datum) до каждой стойки в миллиметрах.'),
           const SizedBox(height: 20),
           
+          // БЛОК ВЫБОРА СИЛУЭТА ДЛЯ НЕИЗВЕСТНОГО БОРТА
+          if (widget.aircraft.templateId == 'unknown') ...[
+            const Text(
+              'Выберите тип самолета (для картинки):',
+              style: TextStyle(color: AppColors.silverDim, fontSize: 13),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                ChoiceChip(
+                  label: const Text('Высокоплан (Cessna)'),
+                  selected: _selectedSilhouette == 'c172',
+                  onSelected: (val) => setState(() => _selectedSilhouette = 'c172'),
+                ),
+                ChoiceChip(
+                  label: const Text('Низкоплан (Piper)'),
+                  selected: _selectedSilhouette == 'pa28',
+                  onSelected: (val) => setState(() => _selectedSilhouette = 'pa28'),
+                ),
+                ChoiceChip(
+                  label: const Text('Хвостовая стойка (RV)'),
+                  selected: _selectedSilhouette == 'rv7',
+                  onSelected: (val) => setState(() => _selectedSilhouette = 'rv7'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+          ],
+
           TextField(
             controller: _datumDesc,
             decoration: const InputDecoration(

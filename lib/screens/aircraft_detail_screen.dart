@@ -13,10 +13,8 @@ import 'calibration_screen.dart';
 import 'defect_log_screen.dart';
 import 'vibration_screen.dart';
 
-/// Экран 2 — карточка борта: данные + три веса + расчёт центровки.
 class AircraftDetailScreen extends StatefulWidget {
   final String aircraftId;
-
   const AircraftDetailScreen({super.key, required this.aircraftId});
 
   @override
@@ -125,7 +123,6 @@ class _WeighingViewState extends State<_WeighingView> {
                     final fresh = await widget.repo.byId(ac.id);
                     if (fresh != null && mounted) {
                       setState(() {
-                        // Новый объект — новый VM, чтобы плечи применились.
                         context.read<WeighingViewModel>().aircraft = fresh;
                       });
                     }
@@ -148,7 +145,7 @@ class _WeighingViewState extends State<_WeighingView> {
                 value: 'calib',
                 child: ListTile(
                   leading: Icon(Icons.straighten),
-                  title: Text('Калибровка по фото'),
+                  title: Text('Замеры'),
                   contentPadding: EdgeInsets.zero,
                 ),
               ),
@@ -214,6 +211,36 @@ class _WeighingViewState extends State<_WeighingView> {
             rangeFrom: range.from,
             rangeTo: range.to,
           ),
+          
+          if (result != null) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () async {
+                final summary = 'Вес: ${result.totalWeight.toStringAsFixed(1)} кг, '
+                                'ЦТ: ${result.cgPercentMac.toStringAsFixed(1)}% САХ.';
+                
+                await widget.repo.saveWeightForReport(ac.id, summary);
+                
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Добавлено в отчет: $summary'),
+                      backgroundColor: AppColors.panelAlt,
+                    ),
+                  );
+                }
+              },
+              icon: const Icon(Icons.receipt_long, color: AppColors.amber),
+              label: const Text('ДОБАВИТЬ В ОТЧЕТ', 
+                style: TextStyle(color: AppColors.amber, fontWeight: FontWeight.bold)),
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(color: AppColors.amber.withValues(alpha: 0.5)),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              ),
+            ),
+          ],
+
           const SizedBox(height: 14),
           Row(
             children: [

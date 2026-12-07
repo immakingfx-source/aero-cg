@@ -147,13 +147,14 @@ class MyAircraft {
     String? datumDescription,
     String? armSource,
     bool? calibrated,
+    String? silhouettePlaceholder, // <-- ДОБАВЛЕНО
   }) =>
       MyAircraft(
         id: id,
         templateId: templateId,
         registration: registration ?? this.registration,
         typeName: typeName,
-        silhouettePlaceholder: silhouettePlaceholder,
+        silhouettePlaceholder: silhouettePlaceholder ?? this.silhouettePlaceholder, // <-- ДОБАВЛЕНО
         mtow: mtow ?? this.mtow,
         emptyWeight: emptyWeight ?? this.emptyWeight,
         emptyArm: emptyArm ?? this.emptyArm,
