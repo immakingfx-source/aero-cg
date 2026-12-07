@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
-
-import '../models/my_aircraft.dart';
 import '../theme/app_theme.dart';
-import 'common.dart';
+import '../models/my_aircraft.dart';
 import 'silhouette_placeholder.dart';
 
-/// Блок ввода весов: силуэт спереди + три поля, соединённые тонкими
-/// линиями с колёсами. Линии считаются от тех же якорных точек, что
-/// рисует [SilhouettePlaceholder], поэтому не «уезжают» при смене размера.
 class WeighingInputBlock extends StatelessWidget {
   final MyAircraft aircraft;
   final TextEditingController leftCtrl;
@@ -28,128 +23,128 @@ class WeighingInputBlock extends StatelessWidget {
     required this.onThird,
   });
 
-  static const double _silhouetteHeight = 172;
-  static const double _gap = 46;
-  static const double _inputsHeight = 96;
-
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: _silhouetteHeight + _gap + _inputsHeight,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final w = constraints.maxWidth;
+    return Column(
+      children: [
+        // 1. СИЛУЭТ СВЕРХУ
+        SilhouettePlaceholder(
+          templateId: aircraft.templateId,
+          height: 180,
+        ),
+        const SizedBox(height: 16),
+        
+        // Текст под картинкой (MTOW и т.д.)
+        Text(
+          '${aircraft.typeName}  •  MTOW ${aircraft.mtow.toStringAsFixed(0)} кг',
+          style: const TextStyle(color: AppColors.silverDim, fontSize: 13),
+        ),
+        const SizedBox(height: 24),
 
-          // Якоря колёс внутри силуэта (те же доли, что в painter).
-          final wheelY = _silhouetteHeight * 0.84;
-          final anchorThirdY = _silhouetteHeight * 0.90;
-          final wheels = <Offset>[
-            Offset(w * 0.5 - w * 0.20, wheelY),
-            Offset(w * 0.5 + w * 0.20, wheelY),
-            Offset(w * 0.5, anchorThirdY),
-          ];
-
-          // Центры трёх полей ввода.
-          final fieldTop = _silhouetteHeight + _gap;
-          final fieldCenters = <Offset>[
-            Offset(w * (1 / 6), fieldTop),
-            Offset(w * 0.5, fieldTop),
-            Offset(w * (5 / 6), fieldTop),
-          ];
-
-          return Stack(
-            children: [
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: _ConnectorPainter(
-                    from: wheels,
-                    to: fieldCenters,
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: _silhouetteHeight,
-                child: SilhouettePlaceholder(
-                  label: aircraft.silhouettePlaceholder.isEmpty
-                      ? '${aircraft.typeName} — вид спереди'
-                      : aircraft.silhouettePlaceholder,
-                  height: _silhouetteHeight,
-                  wheelAnchors: wheels,
-                ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: fieldTop,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: WeightField(
-                        label: aircraft.left.name,
-                        controller: leftCtrl,
-                        onChanged: onLeft,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: WeightField(
-                        label: aircraft.right.name,
-                        controller: rightCtrl,
-                        onChanged: onRight,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: WeightField(
-                        label: aircraft.third.name,
-                        controller: thirdCtrl,
-                        onChanged: onThird,
-                        accent: AppColors.amber,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
-      ),
+        // 2. ТРЕУГОЛЬНИК КРУЖОЧКОВ (Нос сверху, Левая/Правая снизу)
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Нос (Сверху)
+            _BigCircleField(
+              label: 'НОС',
+              controller: thirdCtrl,
+              onChanged: onThird,
+              accent: true,
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            // Левая
+            _BigCircleField(
+              label: 'ЛЕВАЯ',
+              controller: leftCtrl,
+              onChanged: onLeft,
+            ),
+            // Правая
+            _BigCircleField(
+              label: 'ПРАВАЯ',
+              controller: rightCtrl,
+              onChanged: onRight,
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-class _ConnectorPainter extends CustomPainter {
-  final List<Offset> from;
-  final List<Offset> to;
+/// Виджет для рисования круга с полем ввода внутри
+class _BigCircleField extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final ValueChanged<String> onChanged;
+  final bool accent;
 
-  _ConnectorPainter({required this.from, required this.to});
+  const _BigCircleField({
+    required this.label,
+    required this.controller,
+    required this.onChanged,
+    this.accent = false,
+  });
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.silverDim.withValues(alpha: 0.45)
-      ..strokeWidth = 1
-      ..style = PaintingStyle.stroke;
+  Widget build(BuildContext context) {
+    final color = accent ? AppColors.amber : AppColors.silver;
 
-    for (var i = 0; i < from.length && i < to.length; i++) {
-      final start = from[i];
-      final end = to[i];
-      // Лёгкая «шина»: вертикальный сегмент + наклонный участок.
-      final knee = Offset(start.dx, (start.dy + end.dy) / 2 + 6);
-      final path = Path()
-        ..moveTo(start.dx, start.dy + 8)
-        ..lineTo(knee.dx, knee.dy)
-        ..lineTo(end.dx, end.dy - 2);
-      canvas.drawPath(path, paint);
-      canvas.drawCircle(end, 1.6, Paint()..color = AppColors.silverDim);
-    }
+    return Column(
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            color: AppColors.silverDim,
+            fontSize: 11,
+            letterSpacing: 1.2,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Container(
+          width: 110,
+          height: 110,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: color.withValues(alpha: 0.8), width: 2),
+            color: Colors.black.withValues(alpha: 0.3),
+            boxShadow: [
+              BoxShadow(
+                color: color.withValues(alpha: 0.1),
+                blurRadius: 10,
+                spreadRadius: 2,
+              )
+            ],
+          ),
+          child: Center(
+            child: TextField(
+              controller: controller,
+              onChanged: onChanged,
+              textAlign: TextAlign.center,
+              keyboardType: TextInputType.number,
+              style: const TextStyle(
+                fontSize: 24, 
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+              decoration: const InputDecoration(
+                border: InputBorder.none,
+                hintText: '0.0',
+                hintStyle: TextStyle(color: Colors.white30),
+                suffixText: 'кг',
+                suffixStyle: TextStyle(fontSize: 12, color: Colors.white54),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
   }
-
-  @override
-  bool shouldRepaint(covariant _ConnectorPainter old) =>
-      old.from != from || old.to != to;
 }

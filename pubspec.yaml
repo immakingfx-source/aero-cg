@@ -39,6 +39,7 @@ flutter:
   assets:
     - assets/data/
     - assets/fonts/
+    - assets/silhouettes/
 
   fonts:
     # Встроенный TTF с кириллицей: нужен для генерации PDF
