@@ -138,7 +138,7 @@ class _AircraftTile extends StatelessWidget {
               SizedBox(
                 width: 92,
                 child: SilhouettePlaceholder(
-                  label: '',
+                  templateId: aircraft.templateId,
                   height: 72,
                   compact: true,
                 ),
