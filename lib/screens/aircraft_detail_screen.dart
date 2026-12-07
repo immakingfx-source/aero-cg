@@ -339,12 +339,6 @@ class _ResultCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('момент',
-                        style: const TextStyle(
-                            fontSize: 11, color: AppColors.silverDim)),
-                    Text('${r.totalMoment.toStringAsFixed(0)} кг·мм',
-                        style: const TextStyle(
-                            fontSize: 13, fontWeight: FontWeight.w700)),
                     Text('ЦТ ${r.cgArm.toStringAsFixed(0)} мм',
                         style: const TextStyle(
                             fontSize: 11, color: AppColors.silverDim)),

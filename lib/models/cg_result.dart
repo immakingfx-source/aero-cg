@@ -8,9 +8,9 @@ enum CgStatus { ok, nearLimit, outOfEnvelope, unknown }
 extension CgStatusX on CgStatus {
   bool get isOk => this == CgStatus.ok;
   String get label => switch (this) {
-        CgStatus.ok => 'В КОНВЕРТЕ',
-        CgStatus.nearLimit => 'У ГРАНИЦЫ',
-        CgStatus.outOfEnvelope => 'ВНЕ КОНВЕРТА',
+        CgStatus.ok => 'В ДОПУСКЕ',
+        CgStatus.nearLimit => 'ПО ГРАНИЦЕ',
+        CgStatus.outOfEnvelope => 'ВНЕ ДОПУСКА',
         CgStatus.unknown => 'НЕТ ДАННЫХ',
       };
 }

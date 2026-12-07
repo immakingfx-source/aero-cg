@@ -123,23 +123,28 @@ class _BigCircleField extends StatelessWidget {
               )
             ],
           ),
-          child: Center(
-            child: TextField(
-              controller: controller,
-              onChanged: onChanged,
-              textAlign: TextAlign.center,
-              keyboardType: TextInputType.number,
-              style: const TextStyle(
-                fontSize: 24, 
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-              decoration: const InputDecoration(
-                border: InputBorder.none,
-                hintText: '0.0',
-                hintStyle: TextStyle(color: Colors.white30),
-                suffixText: 'кг',
-                suffixStyle: TextStyle(fontSize: 12, color: Colors.white54),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Center(
+              child: TextField(
+                controller: controller,
+                onChanged: onChanged,
+                textAlign: TextAlign.center,
+                keyboardType: TextInputType.number,
+                style: const TextStyle(
+                  fontSize: 24, 
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                ),
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  isDense: true,
+                  contentPadding: EdgeInsets.zero,
+                  hintText: '0',
+                  hintStyle: const TextStyle(color: Colors.white30),
+                  suffixText: 'кг',
+                  suffixStyle: TextStyle(fontSize: 12, color: color.withValues(alpha: 0.7)),
+                ),
               ),
             ),
           ),
