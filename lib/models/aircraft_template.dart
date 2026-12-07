@@ -6,8 +6,8 @@ class EnvelopePoint {
   const EnvelopePoint(this.arm, this.weight);
 
   factory EnvelopePoint.fromJson(Map<String, dynamic> j) => EnvelopePoint(
-        (j['arm'] as num).toDouble(),
-        (j['weight'] as num).toDouble(),
+        (j['arm'] as num?)?.toDouble() ?? 0.0,
+        (j['weight'] as num?)?.toDouble() ?? 0.0,
       );
 
   Map<String, dynamic> toJson() => {'arm': arm, 'weight': weight};
@@ -80,8 +80,8 @@ class AircraftTemplate {
     final limits =
         (j['cg_limits_percent_mac'] as Map<String, dynamic>? ?? const {});
     return AircraftTemplate(
-      id: j['id'] as String,
-      name: j['name'] as String,
+      id: (j['id'] as String?) ?? 'unknown',
+      name: (j['name'] as String?) ?? 'Без названия',
       category: (j['category'] as String?) ?? '',
       mtow: (j['mtow'] as num?)?.toDouble() ?? 0,
       emptyWeight: (j['empty_weight'] as num?)?.toDouble() ?? 0,
