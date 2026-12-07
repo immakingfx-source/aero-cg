@@ -1,0 +1,47 @@
+name: aero_cg
+description: "Aero CG — центровка, лог осмотра и вибродиагностика для авиаинженеров."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # MVVM: state management
+  provider: ^6.1.2
+
+  # Данные: локальные JSON-файлы
+  path_provider: ^2.1.4
+  path: ^1.9.0
+
+  # Фото и диктовка
+  image_picker: ^1.1.2
+  speech_to_text: ^7.0.0
+
+  # Отчёты
+  pdf: ^3.11.1
+  printing: ^5.13.4
+
+  # Графики
+  fl_chart: ^0.69.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/data/
+    - assets/fonts/
+
+  fonts:
+    # Встроенный TTF с кириллицей: нужен для генерации PDF
+    - family: ReportFont
+      fonts:
+        - asset: assets/fonts/DejaVuSans.ttf
