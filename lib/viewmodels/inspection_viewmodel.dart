@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/inspection.dart';
 import '../models/my_aircraft.dart';
+import '../services/aircraft_repository.dart'; // <-- ДОБАВЛЕН ИМПОРТ
 import '../services/inspection_repository.dart';
 import '../services/pdf_service.dart';
 
@@ -9,10 +10,12 @@ import '../services/pdf_service.dart';
 class InspectionViewModel extends ChangeNotifier {
   final InspectionRepository _repo;
   final PdfService _pdf;
+  final AircraftRepository _aircraftRepo; // <-- ДОБАВЛЕНО
 
-  InspectionViewModel(this.aircraft, {InspectionRepository? repo, PdfService? pdf})
+  InspectionViewModel(this.aircraft, {InspectionRepository? repo, PdfService? pdf, AircraftRepository? aircraftRepo})
       : _repo = repo ?? InspectionRepository(),
-        _pdf = pdf ?? PdfService();
+        _pdf = pdf ?? PdfService(),
+        _aircraftRepo = aircraftRepo ?? AircraftRepository();
 
   final MyAircraft aircraft;
 
@@ -88,7 +91,14 @@ class InspectionViewModel extends ChangeNotifier {
     _error = null;
     notifyListeners();
     try {
-      await _pdf.shareReport(aircraft: aircraft, inspections: _items);
+      // Получаем веса перед генерацией PDF
+      final weights = await _aircraftRepo.getWeightsForReport(aircraft.id);
+      
+      await _pdf.shareReport(
+        aircraft: aircraft, 
+        inspections: _items,
+        weights: weights, // <-- ПЕРЕДАЕМ ВЕСА
+      );
     } catch (e) {
       _error = 'Не удалось сформировать PDF: $e';
     } finally {

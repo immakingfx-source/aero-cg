@@ -14,29 +14,22 @@ class PdfService {
   static const _fontAsset = 'assets/fonts/DejaVuSans.ttf';
 
   pw.Font? _font;
-  pw.Font? _fontBold;
 
   Future<pw.Font> _loadFont() async {
     _font ??= pw.Font.ttf(await rootBundle.load(_fontAsset));
     return _font!;
   }
 
-  /// DejaVu Sans — один файл на regular и bold: жирность имитируем размером.
-  Future<pw.Font> _loadBold() async {
-    _fontBold ??= pw.Font.ttf(await rootBundle.load(_fontAsset));
-    return _fontBold!;
-  }
-
+  /// Строит PDF. Принимает список весовых сводок [weights].
   Future<Uint8List> buildReport({
     required MyAircraft aircraft,
     required List<Inspection> inspections,
+    required List<String> weights, // <-- ДОБАВЛЕНО
     String engineer = 'Авиаинженер',
   }) async {
-    final regular = await _loadFont();
-    final bold = await _loadBold();
-
+    final font = await _loadFont();
     final doc = pw.Document();
-    final theme = pw.ThemeData.withFont(base: regular, bold: bold);
+    final theme = pw.ThemeData.withFont(base: font, bold: font);
     final images = await _loadPhotos(inspections);
 
     doc.addPage(
@@ -64,6 +57,34 @@ class PdfService {
         build: (context) => [
           _header(aircraft, engineer),
           pw.SizedBox(height: 14),
+
+          // === БЛОК ВЕСОВОЙ СВОДКИ ===
+          if (weights.isNotEmpty) ...[
+            pw.Container(
+              padding: const pw.EdgeInsets.all(10),
+              decoration: pw.BoxDecoration(
+                color: PdfColors.grey100,
+                borderRadius: pw.BorderRadius.circular(4),
+                border: pw.Border.all(color: PdfColors.grey300, width: 0.5),
+              ),
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Text('ВЕСОВАЯ СВОДКА',
+                      style: pw.TextStyle(
+                          fontWeight: pw.FontWeight.bold, fontSize: 11)),
+                  pw.SizedBox(height: 6),
+                  ...weights.map((w) => pw.Padding(
+                        padding: const pw.EdgeInsets.only(bottom: 2),
+                        child: pw.Text('• $w',
+                            style: const pw.TextStyle(fontSize: 10)),
+                      )),
+                ],
+              ),
+            ),
+            pw.SizedBox(height: 16),
+          ],
+
           _summary(inspections),
           pw.SizedBox(height: 16),
           if (inspections.isEmpty)
@@ -79,15 +100,16 @@ class PdfService {
     return doc.save();
   }
 
-  /// Открывает системный share-диалог с готовым PDF.
   Future<void> shareReport({
     required MyAircraft aircraft,
     required List<Inspection> inspections,
+    required List<String> weights, // <-- ДОБАВЛЕНО
     String engineer = 'Авиаинженер',
   }) async {
     final bytes = await buildReport(
       aircraft: aircraft,
       inspections: inspections,
+      weights: weights, // <-- ПЕРЕДАЕМ
       engineer: engineer,
     );
     final safeReg = aircraft.registration.replaceAll(RegExp(r'[^\w\-]+'), '_');
@@ -101,7 +123,8 @@ class PdfService {
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Text('ОТЧЁТ ОБ ОСМОТРЕ',
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
+              style: pw.TextStyle(
+                  fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
           pw.Row(
             children: [
@@ -204,6 +227,11 @@ class PdfService {
               children: images
                   .map((img) => pw.Container(
                         height: 110,
+                        width: 110,
+                        decoration: pw.BoxDecoration(
+                          border: pw.Border.all(
+                              color: PdfColors.grey400, width: 0.5),
+                        ),
                         child: pw.Image(img, fit: pw.BoxFit.cover),
                       ))
                   .toList(),
@@ -233,7 +261,8 @@ class PdfService {
 
   pw.Widget _kv(String key, String value) => pw.Padding(
         padding: const pw.EdgeInsets.only(bottom: 2),
-        child: pw.Text('$key: $value', style: const pw.TextStyle(fontSize: 10)),
+        child: pw.Text('$key: $value',
+            style: const pw.TextStyle(fontSize: 10)),
       );
 
   Future<Map<String, List<pw.ImageProvider>>> _loadPhotos(
