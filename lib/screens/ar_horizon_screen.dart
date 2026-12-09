@@ -38,8 +38,7 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
   /// Допуск «уровень», градусы. Влияет только на цвет/надпись, не на цифры.
   static const double _levelTolerance = 0.3;
 
-  /// Обнуление: текущее положение принимается за ноль (компенсация
-  /// ошибки установки телефона / наклона площадки).
+  /// Обнуление: текущее положение принимается за ноль.
   double _rollZero = 0;
   double _pitchZero = 0;
 
@@ -134,15 +133,17 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
     // Значит крен — это atan2(ax, ay). Формула atan2(ax, az) верна только
     // для телефона, лежащего экраном вверх, а в этом положении камерой
     // никуда не смотрят.
+    //
+    // Знаки: опускание ПРАВОГО края даёт отрицательный roll.
     final roll = math.atan2(e.x, e.y) * 180 / math.pi;
 
-    // Тангаж: куда смотрит камера — вверх или вниз. Без него выставить
-    // борт по продольной оси невозможно.
+    // Тангаж: куда смотрит камера — вверх или вниз.
+    // Камера вверх => положительный.
     final pitch =
         math.atan2(-e.z, math.sqrt(e.x * e.x + e.y * e.y)) * 180 / math.pi;
 
-    _rollRaw.add(roll);
-    if (_rollRaw.length > _bufferSize) _rollRaw.removeAt(0);
+    _pushRoll(roll);
+
     final avgRoll = _rollRaw.reduce((a, b) => a + b) / _rollRaw.length;
 
     if (_held) return;
@@ -150,6 +151,23 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
       avgRoll - _rollZero,
       pitch - _pitchZero,
     );
+  }
+
+  /// Кладёт угол в буфер, разворачивая через ±180.
+  ///
+  /// Без этого усреднение на границе −180/+180 даёт скачок: среднее от
+  /// −179 и +179 равно нулю, а не 180.
+  void _pushRoll(double raw) {
+    if (_rollRaw.isNotEmpty) {
+      final prev = _rollRaw.last;
+      if (raw - prev > 180) {
+        raw -= 360;
+      } else if (raw - prev < -180) {
+        raw += 360;
+      }
+    }
+    _rollRaw.add(raw);
+    if (_rollRaw.length > _bufferSize) _rollRaw.removeAt(0);
   }
 
   // ------------------------------------------------------------- lifecycle
@@ -245,8 +263,6 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
         children: [
           Positioned.fill(child: _buildPreview(controller)),
 
-          // Горизонт рисуем в CustomPaint по диагонали: повёрнутая
-          // полоса шириной в экран обрезается по краям.
           Positioned.fill(
             child: ValueListenableBuilder<_Attitude>(
               valueListenable: _attitude,
@@ -258,7 +274,7 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
                     pitch: value.pitch,
                     color: level
                         ? AppColors.neon
-                        : AppColors.amber.withValues(alpha: 0.85),
+                        : AppColors.amber.withValues(alpha: 0.9),
                   ),
                 );
               },
@@ -395,8 +411,12 @@ class _HorizonPainter extends CustomPainter {
   final double pitch;
   final Color color;
 
-  /// Пикселей на градус тангажа.
-  static const double _pitchScale = 4;
+  /// Доля высоты экрана на градус тангажа. Привязано к размеру, чтобы на
+  /// телефоне с другим экраном шкала читалась одинаково.
+  static const double _pitchFactor = 0.012;
+
+  /// Дальше этого линия не уходит, иначе уезжает под кнопки.
+  static const double _pitchLimit = 0.42;
 
   _HorizonPainter({
     required this.roll,
@@ -406,45 +426,135 @@ class _HorizonPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2 + pitch * _pitchScale);
-    final half =
-        math.sqrt(size.width * size.width + size.height * size.height) / 2;
+    final cx = size.width / 2;
+    final cy = size.height / 2;
 
-    final paintLine = Paint()
+    final ppd = size.height * _pitchFactor; // пикселей на градус
+    final offset = (pitch * ppd)
+        .clamp(-size.height * _pitchLimit, size.height * _pitchLimit);
+    final lineY = cy + offset;
+
+    // 1. Неподвижная шкала тангажа по краям.
+    //    Она не вращается и не ездит — линия движется относительно неё,
+    //    поэтому видно, на сколько градусов ушла.
+    _drawPitchScale(canvas, size, cy, ppd);
+
+    // 2. Линия горизонта: перенос и поворот независимы, поэтому линия
+    //    всегда остаётся горизонтальной в мире, а по тангажу уезжает
+    //    от центра, не наклоняясь.
+    _drawHorizon(canvas, size, cx, lineY);
+
+    // 3. Неподвижное перекрестие центра.
+    _drawCrosshair(canvas, size, offset.abs() < 2);
+  }
+
+  void _drawHorizon(Canvas canvas, Size size, double cx, double lineY) {
+    final half = math.sqrt(size.width * size.width +
+            size.height * size.height) /
+        2;
+
+    final shadow = Paint()
+      ..color = Colors.black.withValues(alpha: 0.5)
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+
+    final line = Paint()
       ..color = color
-      ..strokeWidth = 2
+      ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round;
 
     canvas.save();
-    // Знак минус: при крене по часовой стрелке горизонт в кадре уходит
-    // против часовой.
-    canvas.translate(center.dx, center.dy);
-    canvas.rotate(-roll * math.pi / 180);
+    canvas.translate(cx, lineY);
 
-    // Разрыв в центре, чтобы не перекрывать перекрестие.
-    const gap = 42.0;
-    canvas.drawLine(Offset(-half, 0), Offset(-gap, 0), paintLine);
-    canvas.drawLine(Offset(gap, 0), Offset(half, 0), paintLine);
+    // ЗНАК. Опускание правого края телефона даёт отрицательный roll, а
+    // горизонт в кадре при этом ПОДНИМАЕТСЯ вправо, то есть изображение
+    // поворачивается против часовой. В Flutter отрицательный угол и есть
+    // поворот против часовой, поэтому минус здесь нельзя: с ним линия
+    // уходила вслед за телефоном и ошибка удваивалась.
+    canvas.rotate(roll * math.pi / 180);
 
-    // Засечки через 10° для грубой оценки.
-    final tick = Paint()
-      ..color = color.withValues(alpha: 0.6)
-      ..strokeWidth = 1.5;
-    for (var a = -40; a <= 40; a += 10) {
-      if (a == 0) continue;
-      final x = a * 4.0;
-      canvas.drawLine(Offset(x, -8), Offset(x, 8), tick);
-    }
+    const gap = 46.0;
+    // Тень под линией — иначе на светлом небе её не видно.
+    canvas.drawLine(Offset(-half, 0), Offset(-gap, 0), shadow);
+    canvas.drawLine(Offset(gap, 0), Offset(half, 0), shadow);
+    canvas.drawLine(Offset(-half, 0), Offset(-gap, 0), line);
+    canvas.drawLine(Offset(gap, 0), Offset(half, 0), line);
+
+    // Плечики у разрыва: помогают глазу поймать линию на пёстром фоне.
+    const shoulder = 14.0;
+    canvas.drawLine(
+        Offset(-gap, 0), Offset(-gap, -shoulder), line);
+    canvas.drawLine(
+        Offset(gap, 0), Offset(gap, shoulder), line);
+
     canvas.restore();
+  }
 
-    // Неподвижное перекрестие центра — относительно него и смотрят.
-    final cross = Paint()
+  void _drawPitchScale(Canvas canvas, Size size, double cy, double ppd) {
+    final mark = Paint()
+      ..color = Colors.white.withValues(alpha: 0.38)
+      ..strokeWidth = 1.3
+      ..strokeCap = StrokeCap.round;
+
+    const labelStyle = TextStyle(
+      color: Color(0x99FFFFFF),
+      fontSize: 11,
+      fontWeight: FontWeight.w600,
+    );
+
+    const inset = 10.0;
+    const top = 100.0;    // не залезаем под крестик закрытия
+    const bottom = 150.0; // и под панель снизу
+
+    for (var deg = -30; deg <= 30; deg += 5) {
+      if (deg == 0) continue;
+      final y = cy + deg * ppd;
+      if (y < top || y > size.height - bottom) continue;
+
+      final major = deg % 10 == 0;
+      final len = major ? 16.0 : 9.0;
+
+      canvas.drawLine(
+          Offset(inset, y), Offset(inset + len, y), mark);
+      canvas.drawLine(Offset(size.width - inset - len, y),
+          Offset(size.width - inset, y), mark);
+
+      if (!major) continue;
+
+      final tp = TextPainter(
+        text: TextSpan(text: deg.abs().toString(), style: labelStyle),
+        textDirection: TextDirection.ltr,
+      )..layout();
+
+      tp.paint(canvas, Offset(inset + len + 5, y - tp.height / 2));
+      tp.paint(canvas,
+          Offset(size.width - inset - len - 5 - tp.width, y - tp.height / 2));
+    }
+
+    // Нулевая засечка — ярче остальных, это цель.
+    final zero = Paint()
       ..color = Colors.white.withValues(alpha: 0.75)
-      ..strokeWidth = 1.2;
-    const arm = 14.0;
-    final c = Offset(size.width / 2, size.height / 2);
-    canvas.drawLine(c.translate(-arm - 6, 0), c.translate(-6, 0), cross);
-    canvas.drawLine(c.translate(6, 0), c.translate(arm + 6, 0), cross);
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+
+    canvas.drawLine(Offset(inset, cy), Offset(inset + 24, cy), zero);
+    canvas.drawLine(Offset(size.width - inset - 24, cy),
+        Offset(size.width - inset, cy), zero);
+  }
+
+  void _drawCrosshair(Canvas canvas, Size size, bool atCenter) {
+    final cross = Paint()
+      ..color = Colors.white.withValues(alpha: atCenter ? 0.9 : 0.45)
+      ..strokeWidth = 1.4
+      ..strokeCap = StrokeCap.round;
+
+    const arm = 16.0;
+    const gap = 8.0;
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+
+    canvas.drawLine(Offset(cx - arm, cy), Offset(cx - gap, cy), cross);
+    canvas.drawLine(Offset(cx + gap, cy), Offset(cx + arm, cy), cross);
   }
 
   @override
