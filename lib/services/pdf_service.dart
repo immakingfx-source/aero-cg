@@ -55,7 +55,7 @@ class PdfService {
           ),
         ),
         build: (context) => [
-          _header(aircraft, engineer),
+          _header(aircraft),
           pw.SizedBox(height: 14),
 
           // === БЛОК ВЕСОВОЙ СВОДКИ ===
