@@ -11,7 +11,7 @@ import '../widgets/common.dart';
 import '../widgets/weighing_input_block.dart';
 import 'calibration_screen.dart';
 import 'defect_log_screen.dart';
-import 'tools_screen.dart'; // <-- НОВЫЙ ЭКРАН ИНСТРУМЕНТОВ
+import 'tools_screen.dart';
 
 class AircraftDetailScreen extends StatefulWidget {
   final String aircraftId;
@@ -84,7 +84,6 @@ class _WeighingViewState extends State<_WeighingView> {
     super.dispose();
   }
 
-  // Сохранение весов при выходе
   Future<void> _saveWeights(WeighingViewModel vm) async {
     await widget.repo.saveLastWeighing(widget.aircraft.id, {
       'left': _left.text,
@@ -100,7 +99,6 @@ class _WeighingViewState extends State<_WeighingView> {
     final result = vm.result;
     final range = vm.percentRange;
 
-    // Подгружаем веса при старте (если есть)
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (_left.text.isEmpty) {
         final last = await widget.repo.lastWeighing(ac.id);
@@ -155,7 +153,7 @@ class _WeighingViewState extends State<_WeighingView> {
                         });
                       }
                     }
-                  case 'tools': // <-- Кнопка Инструменты
+                  case 'tools':
                     Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => const ToolsScreen()));
                 }
@@ -190,114 +188,110 @@ class _WeighingViewState extends State<_WeighingView> {
           ],
         ),
         body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          children: [
-            WeighingInputBlock(
-              aircraft: ac,
-              leftCtrl: _left,
-              rightCtrl: _right,
-              thirdCtrl: _third,
-              onLeft: vm.setLeft,
-              onRight: vm.setRight,
-              onThird: vm.setThird,
-            ),
-            const SizedBox(height: 4), // Меньше отступ
-            
-            if (vm.error != null) ...[
-              const SizedBox(height: 8),
-              Text(vm.error!,
-                  style: const TextStyle(color: AppColors.danger, fontSize: 13)),
-            ],
-            
-            const SizedBox(height: 12),
-            
-            SectionCard(
-              title: 'Результат',
-              trailing: _statusChip(result),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        result == null ? '—' : result.totalWeight.toStringAsFixed(1),
-                        style: TextStyle(
-                            fontSize: 46,
-                            fontWeight: FontWeight.w800,
-                            height: 1,
-                            color: result?.overMtow == true ? AppColors.danger : AppColors.neon),
-                      ),
-                      const SizedBox(width: 6),
-                      const Padding(
-                        padding: EdgeInsets.only(bottom: 6),
-                        child: Text('кг',
-                            style: TextStyle(fontSize: 16, color: AppColors.silverDim)),
-                      ),
-                      const Spacer(),
-                      if (result != null)
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text('ЦТ ${result.cgArm.toStringAsFixed(0)} мм',
-                                style: const TextStyle(
-                                    fontSize: 11, color: AppColors.silverDim)),
-                          ],
-                        ),
-                    ],
-                  ),
-                  if (result != null && result.overMtow)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Text('ПЕРЕГРУЗ: превышен MTOW',
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            children: [
+              WeighingInputBlock(
+                aircraft: ac,
+                leftCtrl: _left,
+                rightCtrl: _right,
+                thirdCtrl: _third,
+                onLeft: vm.setLeft,
+                onRight: vm.setRight,
+                onThird: vm.setThird,
+              ),
+              const SizedBox(height: 4),
+              if (vm.error != null) ...[
+                const SizedBox(height: 8),
+                Text(vm.error!,
+                    style: const TextStyle(color: AppColors.danger, fontSize: 13)),
+              ],
+              const SizedBox(height: 12),
+              SectionCard(
+                title: 'Результат',
+                trailing: _statusChip(result),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          result == null ? '—' : result.totalWeight.toStringAsFixed(1),
                           style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 46,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: 0.8,
-                              color: AppColors.danger)),
+                              height: 1,
+                              color: result?.overMtow == true ? AppColors.danger : AppColors.neon),
+                        ),
+                        const SizedBox(width: 6),
+                        const Padding(
+                          padding: EdgeInsets.only(bottom: 6),
+                          child: Text('кг',
+                              style: TextStyle(fontSize: 16, color: AppColors.silverDim)),
+                        ),
+                        const Spacer(),
+                        if (result != null)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text('ЦТ ${result.cgArm.toStringAsFixed(0)} мм',
+                                  style: const TextStyle(
+                                      fontSize: 11, color: AppColors.silverDim)),
+                            ],
+                          ),
+                      ],
                     ),
-                  const SizedBox(height: 18),
-                  CgScale(
-                    result: result,
-                    rangeFrom: range.from,
-                    rangeTo: range.to,
-                  ),
-                  
-                  if (result != null) ...[
-                    const SizedBox(height: 10),
-                    _AddToReportButton(result: result, aircraftId: ac.id),
+                    if (result != null && result.overMtow)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text('ПЕРЕГРУЗ: превышен MTOW',
+                            style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.8,
+                                color: AppColors.danger)),
+                      ),
+                    const SizedBox(height: 18),
+                    CgScale(
+                      result: result,
+                      rangeFrom: range.from,
+                      rangeTo: range.to,
+                    ),
+                    if (result != null) ...[
+                      const SizedBox(height: 10),
+                      _AddToReportButton(result: result, aircraftId: ac.id),
+                    ],
                   ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                            builder: (_) => DefectLogScreen(aircraft: ac)),
+                      ),
+                      icon: const Icon(Icons.fact_check_outlined, size: 20),
+                      label: const Text('ОСМОТР'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const ToolsScreen()),
+                      ),
+                      icon: const Icon(Icons.build, size: 20),
+                      label: const Text('ИНСТРУМЕНТЫ'),
+                    ),
+                  ),
                 ],
               ),
-            ),
-
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                          builder: (_) => DefectLogScreen(aircraft: ac)),
-                    ),
-                    icon: const Icon(Icons.fact_check_outlined, size: 20),
-                    label: const Text('ОСМОТР'),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const ToolsScreen()),
-                    ),
-                    icon: const Icon(Icons.build, size: 20),
-                    label: const Text('ИНСТРУМЕНТЫ'),
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -328,7 +322,6 @@ class _WeighingViewState extends State<_WeighingView> {
   }
 }
 
-// Кнопка "Добавить в отчет" с меню
 class _AddToReportButton extends StatelessWidget {
   final CgResult result;
   final String aircraftId;
