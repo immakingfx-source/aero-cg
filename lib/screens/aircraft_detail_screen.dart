@@ -189,8 +189,9 @@ class _WeighingViewState extends State<_WeighingView> {
             ),
           ],
         ),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), // Уменьшили отступы
+        body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           children: [
             WeighingInputBlock(
               aircraft: ac,

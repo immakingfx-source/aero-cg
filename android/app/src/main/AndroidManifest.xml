@@ -1,12 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Диктовка замечаний (speech_to_text). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    
+    <!-- Разрешение на камеру для AR-уровня -->
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <!-- Фото делает штатный пикер через интент: свои разрешения не нужны. -->
     <uses-feature android:name="android.hardware.camera" android:required="false" />
-
+    
     <application
-        android:label="Aero CG"
+        android:label="Цех №40" 
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
