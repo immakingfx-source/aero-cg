@@ -20,6 +20,11 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
   double _roll = 0.0;
   StreamSubscription? _accelSub;
 
+  // Буфер для сглаживания
+  final List<double> _rollBuffer = [];
+  static const int _bufferSize = 5;
+  static const double _deadZone = 0.3;
+
   @override
   void initState() {
     super.initState();
@@ -31,7 +36,7 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
     try {
       final cameras = await availableCameras();
       if (cameras.isEmpty) {
-        setState(() => _errorMessage = 'Камера не найдена на этом устройстве');
+        setState(() => _errorMessage = 'Камера не найдена');
         return;
       }
       _controller = CameraController(cameras[0], ResolutionPreset.high);
@@ -46,9 +51,17 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
     try {
       _accelSub = accelerometerEventStream().listen((event) {
         if (!mounted) return;
-        setState(() {
-          _roll = math.atan2(event.x, event.z) * 180 / math.pi;
-        });
+        
+        double rawRoll = math.atan2(event.x, event.z) * 180 / math.pi;
+        
+        _rollBuffer.add(rawRoll);
+        if (_rollBuffer.length > _bufferSize) _rollBuffer.removeAt(0);
+        
+        double smoothed = _rollBuffer.reduce((a, b) => a + b) / _rollBuffer.length;
+        
+        if (smoothed.abs() < _deadZone) smoothed = 0.0;
+        
+        setState(() => _roll = smoothed);
       });
     } catch (e) {
       debugPrint('Датчики недоступны: $e');
@@ -81,7 +94,6 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
         children: [
           Positioned.fill(child: CameraPreview(_controller!)),
           
-          // Линия горизонта
           Center(
             child: Transform.rotate(
               angle: -_roll * math.pi / 180,
@@ -93,7 +105,18 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
             ),
           ),
           
-          // Индикатор крена
+          // Центральный маркер
+          Center(
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                border: Border.all(color: AppColors.neon.withValues(alpha: 0.5), width: 1),
+                shape: BoxShape.circle,
+              ),
+            ),
+          ),
+
           Positioned(
             bottom: 40,
             left: 20,
