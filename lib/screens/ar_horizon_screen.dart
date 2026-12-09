@@ -15,8 +15,9 @@ class ArHorizonScreen extends StatefulWidget {
 class _ArHorizonScreenState extends State<ArHorizonScreen> {
   CameraController? _controller;
   bool _isInitialized = false;
+  String? _errorMessage;
   
-  double _roll = 0.0; // Крен (наклон влево/вправо)
+  double _roll = 0.0;
   StreamSubscription? _accelSub;
 
   @override
@@ -29,23 +30,29 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
   Future<void> _initCamera() async {
     try {
       final cameras = await availableCameras();
-      if (cameras.isEmpty) return;
+      if (cameras.isEmpty) {
+        setState(() => _errorMessage = 'Камера не найдена на этом устройстве');
+        return;
+      }
       _controller = CameraController(cameras[0], ResolutionPreset.high);
       await _controller!.initialize();
       if (mounted) setState(() => _isInitialized = true);
     } catch (e) {
-      debugPrint('Camera error: $e');
+      if (mounted) setState(() => _errorMessage = 'Ошибка камеры: $e');
     }
   }
 
   void _initSensors() {
-    _accelSub = accelerometerEventStream().listen((event) {
-      if (!mounted) return;
-      setState(() {
-        // Вычисляем крен телефона
-        _roll = math.atan2(event.x, event.z) * 180 / math.pi;
+    try {
+      _accelSub = accelerometerEventStream().listen((event) {
+        if (!mounted) return;
+        setState(() {
+          _roll = math.atan2(event.x, event.z) * 180 / math.pi;
+        });
       });
-    });
+    } catch (e) {
+      debugPrint('Датчики недоступны: $e');
+    }
   }
 
   @override
@@ -57,6 +64,13 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_errorMessage != null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('AR-уровень')),
+        body: Center(child: Text(_errorMessage!, style: const TextStyle(color: Colors.white))),
+      );
+    }
+
     if (!_isInitialized) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
@@ -65,10 +79,9 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          // Видеопоток с камеры
           Positioned.fill(child: CameraPreview(_controller!)),
           
-          // Линия горизонта, которая наклоняется вместе с телефоном
+          // Линия горизонта
           Center(
             child: Transform.rotate(
               angle: -_roll * math.pi / 180,
@@ -80,17 +93,14 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
             ),
           ),
           
-          // Текст с углом крена
+          // Индикатор крена
           Positioned(
             bottom: 40,
             left: 20,
             right: 20,
             child: Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.black54,
-                borderRadius: BorderRadius.circular(8),
-              ),
+              decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(8)),
               child: Text(
                 'КРЕН: ${_roll.toStringAsFixed(1)}°',
                 textAlign: TextAlign.center,
@@ -99,7 +109,6 @@ class _ArHorizonScreenState extends State<ArHorizonScreen> {
             ),
           ),
           
-          // Кнопка закрытия
           Positioned(
             top: 40,
             right: 20,
