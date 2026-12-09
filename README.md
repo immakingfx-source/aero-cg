@@ -20,7 +20,3 @@
 Проект собирается автоматически через **GitHub Actions** при пуше в ветку `main`. 
 Готовый APK можно скачать во вкладке **Actions** -> **Artifacts**.
 
-Локальная сборка (если настроено окружение):
-```bash
-flutter pub get
-flutter build apk --release
