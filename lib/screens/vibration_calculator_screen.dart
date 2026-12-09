@@ -64,12 +64,21 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
   }
 
   @override
+  void dispose() {
+    _freq1.dispose();
+    _freq2.dispose();
+    _freq3.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Калькулятор вибраций')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // 1. Выбор двигателя
           Row(
             children: [
               ChoiceChip(
@@ -86,32 +95,41 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
             ],
           ),
           const SizedBox(height: 16),
+          
+          // 2. Лопасти и Цилиндры (два поля в ряд)
           Row(
             children: [
               Expanded(
-                child: TextField(
-                  controller: _freq1,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Параметр 1 (Гц)'),
+                child: DropdownButtonFormField<int>(
+                  value: _blades,
+                  decoration: const InputDecoration(labelText: 'Лопастей'),
+                  items: [2, 3, 4, 5].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
+                  onChanged: (v) => setState(() => _blades = v!),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 16),
               Expanded(
-                child: TextField(
-                  controller: _freq2,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Параметр 2 (Гц)'),
+                child: DropdownButtonFormField<int>(
+                  value: _cylinders,
+                  decoration: const InputDecoration(labelText: 'Цилиндров'),
+                  items: [2, 4, 6, 8].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
+                  onChanged: (v) => setState(() => _cylinders = v!),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 10),
-          TextField(
-            controller: _freq3,
-            keyboardType: TextInputType.number,
-            decoration: const InputDecoration(labelText: 'Параметр 3 (Гц)'),
-          ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 24),
+
+          // 3. Ввод трех частот (карточки с цветными кружками)
+          const Text('Введите три параметра с прибора (Гц):', style: TextStyle(fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          _FrequencyInput(label: 'Параметр 1', color: Colors.pinkAccent, controller: _freq1),
+          const SizedBox(height: 12),
+          _FrequencyInput(label: 'Параметр 2', color: Colors.blue, controller: _freq2),
+          const SizedBox(height: 12),
+          _FrequencyInput(label: 'Параметр 3', color: Colors.teal, controller: _freq3),
+          
+          const SizedBox(height: 24),
           FilledButton.icon(
             onPressed: _calculate,
             icon: const Icon(Icons.calculate),
@@ -131,11 +149,67 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: AppColors.line),
               ),
-              child: Text(
-                _result,
-                style: const TextStyle(fontSize: 14, height: 1.5),
+              child: Text(_result, style: const TextStyle(fontSize: 14, height: 1.5)),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// Виджет для поля ввода с цветным кружком (как в DynaVibe)
+class _FrequencyInput extends StatelessWidget {
+  final String label;
+  final Color color;
+  final TextEditingController controller;
+
+  const _FrequencyInput({required this.label, required this.color, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: AppColors.panel,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Row(
+        children: [
+          // Цветной кружок
+          Container(
+            width: 20,
+            height: 20,
+            decoration: BoxDecoration(
+              color: color,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: color.withValues(alpha: 0.5),
+                  blurRadius: 6,
+                  spreadRadius: 1,
+                )
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          // Само поле ввода
+          Expanded(
+            child: TextField(
+              controller: controller,
+              keyboardType: TextInputType.number,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Colors.white),
+              decoration: InputDecoration(
+                labelText: label,
+                labelStyle: const TextStyle(fontSize: 12, color: AppColors.silverDim),
+                suffixText: 'Гц',
+                suffixStyle: const TextStyle(fontSize: 14, color: AppColors.silverDim),
+                border: InputBorder.none,
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(vertical: 8),
               ),
             ),
+          ),
         ],
       ),
     );

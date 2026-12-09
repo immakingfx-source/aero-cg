@@ -69,6 +69,19 @@ class InspectionRepository {
     data['inspections'] = list;
     await _store.write(_file, data);
   }
+    Future<void> update(Inspection item) async {
+    final data = await _store.read(_file);
+    final list = List<Map<String, dynamic>>.from(
+      ((data['inspections'] as List<dynamic>?) ?? const [])
+          .map((e) => Map<String, dynamic>.from(e as Map)),
+    );
+    final index = list.indexWhere((e) => e['id'] == item.id);
+    if (index >= 0) {
+      list[index] = item.toJson();
+      data['inspections'] = list;
+      await _store.write(_file, data);
+    }
+  }
 
   /// image_picker отдаёт файл в кэше — копируем, иначе фото «испарится».
   Future<String?> _persistPhoto(String source, String inspectionId, int index) async {

@@ -64,7 +64,7 @@ class _DefectLogView extends StatelessWidget {
           isScrollControlled: true,
           builder: (_) => ChangeNotifierProvider.value(
             value: vm,
-            child: const _AddDefectSheet(),
+            child: const _AddDefectSheet(), // Создание новой
           ),
         ),
         icon: const Icon(Icons.add_comment_outlined),
@@ -214,6 +214,13 @@ class _InspectionCard extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 12, color: AppColors.silverDim)),
               const Spacer(),
+              // Кнопка редактирования
+              InkWell(
+                onTap: () => _editNote(context),
+                child: const Icon(Icons.edit, size: 18, color: AppColors.silverDim),
+              ),
+              const SizedBox(width: 12),
+              // Кнопка удаления
               InkWell(
                 onTap: onDelete,
                 child: const Icon(Icons.close,
@@ -257,15 +264,27 @@ class _InspectionCard extends StatelessWidget {
     );
   }
 
+  void _editNote(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => ChangeNotifierProvider.value(
+        value: context.read<InspectionViewModel>(),
+        child: _AddDefectSheet(itemToEdit: item),
+      ),
+    );
+  }
+
   static String _fmt(DateTime d) {
     String two(int v) => v.toString().padLeft(2, '0');
     return '${two(d.day)}.${two(d.month)}.${d.year} ${two(d.hour)}:${two(d.minute)}';
   }
 }
 
-/// Форма добавления: текст + микрофон (speech_to_text) + фото.
+/// Форма добавления и редактирования.
 class _AddDefectSheet extends StatefulWidget {
-  const _AddDefectSheet();
+  final Inspection? itemToEdit;
+  const _AddDefectSheet({this.itemToEdit});
 
   @override
   State<_AddDefectSheet> createState() => _AddDefectSheetState();
@@ -281,10 +300,18 @@ class _AddDefectSheetState extends State<_AddDefectSheet> {
   bool _listening = false;
   bool _speechReady = false;
   String? _speechError;
+  
+  String _baseText = ''; // Для голосового ввода
 
   @override
   void initState() {
     super.initState();
+    // Если редактируем, заполняем поля старыми данными
+    if (widget.itemToEdit != null) {
+      _textCtrl.text = widget.itemToEdit!.text;
+      _photos.addAll(widget.itemToEdit!.photos);
+      _severity = widget.itemToEdit!.severity;
+    }
     _initSpeech();
   }
 
@@ -325,6 +352,8 @@ class _AddDefectSheetState extends State<_AddDefectSheet> {
       return;
     }
 
+    _baseText = _textCtrl.text.trim();
+
     setState(() {
       _listening = true;
       _speechError = null;
@@ -339,9 +368,7 @@ class _AddDefectSheetState extends State<_AddDefectSheet> {
       onResult: (result) {
         if (!mounted) return;
         final words = result.recognizedWords;
-        final base = _textCtrl.text;
-        // Дописываем распознанное к уже введённому тексту.
-        final prefix = base.isEmpty ? '' : '$base ';
+        final prefix = _baseText.isEmpty ? '' : '$_baseText ';
         _textCtrl.text = '$prefix$words';
         _textCtrl.selection =
             TextSelection.collapsed(offset: _textCtrl.text.length);
@@ -375,6 +402,7 @@ class _AddDefectSheetState extends State<_AddDefectSheet> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<InspectionViewModel>();
+    final isEditing = widget.itemToEdit != null;
 
     return Padding(
       padding: EdgeInsets.only(
@@ -397,8 +425,8 @@ class _AddDefectSheetState extends State<_AddDefectSheet> {
                   borderRadius: BorderRadius.circular(2)),
             ),
           ),
-          const Text('Новое замечание',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+          Text(isEditing ? 'Редактировать замечание' : 'Новое замечание',
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -510,7 +538,7 @@ class _AddDefectSheetState extends State<_AddDefectSheet> {
                           height: 20,
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Text('ДОБАВИТЬ'),
+                      : Text(isEditing ? 'СОХРАНИТЬ' : 'ДОБАВИТЬ'),
                 ),
               ),
             ],
@@ -522,11 +550,25 @@ class _AddDefectSheetState extends State<_AddDefectSheet> {
 
   Future<void> _submit() async {
     final vm = context.read<InspectionViewModel>();
-    final ok = await vm.add(
-      text: _textCtrl.text,
-      photos: _photos,
-      severity: _severity,
-    );
+    bool ok;
+
+    if (widget.itemToEdit != null) {
+      // РЕДАКТИРОВАНИЕ
+      final updated = widget.itemToEdit!.copyWith(
+        text: _textCtrl.text,
+        photos: _photos,
+        severity: _severity,
+      );
+      ok = await vm.updateItem(updated);
+    } else {
+      // СОЗДАНИЕ
+      ok = await vm.add(
+        text: _textCtrl.text,
+        photos: _photos,
+        severity: _severity,
+      );
+    }
+
     if (!mounted) return;
     if (ok) {
       Navigator.of(context).pop();

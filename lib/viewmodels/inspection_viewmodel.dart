@@ -106,4 +106,20 @@ class InspectionViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+    Future<bool> updateItem(Inspection item) async {
+    _submitting = true;
+    notifyListeners();
+    try {
+      await _repo.update(item);
+      _items = await _repo.listFor(aircraft.id);
+      _error = null;
+      return true;
+    } catch (e) {
+      _error = 'Не удалось обновить: $e';
+      return false;
+    } finally {
+      _submitting = false;
+      notifyListeners();
+    }
+  }
 }

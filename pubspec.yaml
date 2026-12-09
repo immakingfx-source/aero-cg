@@ -47,3 +47,4 @@ flutter:
     - family: ReportFont
       fonts:
         - asset: assets/fonts/DejaVuSans.ttf
+sensors_plus: ^6.0.1
