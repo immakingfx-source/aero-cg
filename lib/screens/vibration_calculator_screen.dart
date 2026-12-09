@@ -101,7 +101,7 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
             children: [
               Expanded(
                 child: DropdownButtonFormField<int>(
-                  value: _blades,
+                  initialValue: _blades,
                   decoration: const InputDecoration(labelText: 'Лопастей'),
                   items: [2, 3, 4, 5].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
                   onChanged: (v) => setState(() => _blades = v!),
@@ -110,7 +110,7 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
               const SizedBox(width: 16),
               Expanded(
                 child: DropdownButtonFormField<int>(
-                  value: _cylinders,
+                  initialValue: _cylinders,
                   decoration: const InputDecoration(labelText: 'Цилиндров'),
                   items: [2, 4, 6, 8].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
                   onChanged: (v) => setState(() => _cylinders = v!),

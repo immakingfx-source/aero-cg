@@ -1,177 +1,115 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:sensors_plus/sensors_plus.dart';
 import '../theme/app_theme.dart';
 
-class VibrationCalculatorScreen extends StatefulWidget {
-  const VibrationCalculatorScreen({super.key});
+class ArHorizonScreen extends StatefulWidget {
+  const ArHorizonScreen({super.key});
 
   @override
-  State<VibrationCalculatorScreen> createState() => _VibrationCalculatorScreenState();
+  State<ArHorizonScreen> createState() => _ArHorizonScreenState();
 }
 
-class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
-  final _freq1 = TextEditingController();
-  final _freq2 = TextEditingController();
-  final _freq3 = TextEditingController();
+class _ArHorizonScreenState extends State<ArHorizonScreen> {
+  CameraController? _controller;
+  bool _isInitialized = false;
   
-  bool _isRotax = true;
-  int _cylinders = 4;
-  int _blades = 3;
-  
-  String _result = '';
+  double _roll = 0.0; // Крен (наклон влево/вправо)
+  StreamSubscription? _accelSub;
 
-  void _calculate() {
-    // ... (логика расчета остается такой же, я ее не менял)
-    final f1 = double.tryParse(_freq1.text) ?? 0;
-    final f2 = double.tryParse(_freq2.text) ?? 0;
-    final f3 = double.tryParse(_freq3.text) ?? 0;
-    
-    if (f1 == 0 && f2 == 0 && f3 == 0) return;
-    
-    List<double> freqs = [f1, f2, f3].where((f) => f > 0).toList();
-    freqs.sort((a, b) => b.compareTo(a));
+  @override
+  void initState() {
+    super.initState();
+    _initCamera();
+    _initSensors();
+  }
 
-    StringBuffer sb = StringBuffer();
-    
-    for (double f in freqs) {
-      double rpm = f * 60;
-      sb.writeln('• $f Гц = ${rpm.toStringAsFixed(0)} об/мин');
-      
-      if (_isRotax) {
-        double propRpm = rpm / 2.43;
-        sb.writeln('   → Винт: ${propRpm.toStringAsFixed(0)} об/мин');
-        if ((rpm - 3000).abs() < 500) sb.writeln('   (Похоже на частоту вспышек двигателя)');
-      } else {
-        if (rpm > 2000 && rpm < 2800) sb.writeln('   (Похоже на обороты двигателя)');
-      }
-      sb.writeln();
+  Future<void> _initCamera() async {
+    try {
+      final cameras = await availableCameras();
+      if (cameras.isEmpty) return;
+      _controller = CameraController(cameras[0], ResolutionPreset.high);
+      await _controller!.initialize();
+      if (mounted) setState(() => _isInitialized = true);
+    } catch (e) {
+      debugPrint('Camera error: $e');
     }
+  }
 
-    if (freqs.length >= 2) {
-      double diff = (freqs[0] - freqs[1]).abs();
-      if (diff < 1.5) {
-        sb.writeln('⚠ ВНИМАНИЕ: Два близких пика (${freqs[0]} и ${freqs[1]}).');
-        sb.writeln('Это может указывать на дисбаланс или нестабильность.');
-      }
-    }
+  void _initSensors() {
+    _accelSub = accelerometerEventStream().listen((event) {
+      if (!mounted) return;
+      setState(() {
+        // Вычисляем крен телефона
+        _roll = math.atan2(event.x, event.z) * 180 / math.pi;
+      });
+    });
+  }
 
-    setState(() => _result = sb.toString());
+  @override
+  void dispose() {
+    _accelSub?.cancel();
+    _controller?.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Калькулятор вибраций')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          // 1. Выбор двигателя
-          Row(
-            children: [
-              ChoiceChip(
-                label: const Text('Ротакс'),
-                selected: _isRotax,
-                onSelected: (_) => setState(() => _isRotax = true),
-              ),
-              const SizedBox(width: 8),
-              ChoiceChip(
-                label: const Text('Не Ротакс'),
-                selected: !_isRotax,
-                onSelected: (_) => setState(() => _isRotax = false),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          
-          // 2. Лопасти и Цилиндры (два поля в ряд)
-          Row(
-            children: [
-              Expanded(
-                child: DropdownButtonFormField<int>(
-                  value: _blades,
-                  decoration: const InputDecoration(labelText: 'Лопастей'),
-                  items: [2, 3, 4, 5].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
-                  onChanged: (v) => setState(() => _blades = v!),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: DropdownButtonFormField<int>(
-                  value: _cylinders,
-                  decoration: const InputDecoration(labelText: 'Цилиндров'),
-                  items: [2, 4, 6, 8].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
-                  onChanged: (v) => setState(() => _cylinders = v!),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
+    if (!_isInitialized) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
 
-          // 3. Ввод трех частот (как на скриншоте: столбиком с цветными кружками)
-          const Text('Введите три параметра с прибора (Гц):', style: TextStyle(fontWeight: FontWeight.bold)),
-          const SizedBox(height: 12),
-          _FrequencyInput(label: 'Параметр 1', color: Colors.pinkAccent, controller: _freq1),
-          const SizedBox(height: 12),
-          _FrequencyInput(label: 'Параметр 2', color: Colors.blue, controller: _freq2),
-          const SizedBox(height: 12),
-          _FrequencyInput(label: 'Параметр 3', color: Colors.teal, controller: _freq3),
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: Stack(
+        children: [
+          // Видеопоток с камеры
+          Positioned.fill(child: CameraPreview(_controller!)),
           
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: _calculate,
-            icon: const Icon(Icons.calculate),
-            label: const Text('ПРИКИНУТЬ :)'),
-            style: FilledButton.styleFrom(
-              backgroundColor: AppColors.amber,
-              foregroundColor: Colors.black,
-              padding: const EdgeInsets.symmetric(vertical: 16),
+          // Линия горизонта, которая наклоняется вместе с телефоном
+          Center(
+            child: Transform.rotate(
+              angle: -_roll * math.pi / 180,
+              child: Container(
+                height: 2,
+                width: double.infinity,
+                color: AppColors.neon.withValues(alpha: 0.8),
+              ),
             ),
           ),
-          const SizedBox(height: 20),
-          if (_result.isNotEmpty)
-            Container(
+          
+          // Текст с углом крена
+          Positioned(
+            bottom: 40,
+            left: 20,
+            right: 20,
+            child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.panel,
+                color: Colors.black54,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: AppColors.line),
               ),
-              child: Text(_result, style: const TextStyle(fontSize: 14, height: 1.5)),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-// Виджет для поля ввода с цветным кружком (как в DynaVibe)
-class _FrequencyInput extends StatelessWidget {
-  final String label;
-  final Color color;
-  final TextEditingController controller;
-
-  const _FrequencyInput({required this.label, required this.color, required this.controller});
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 24,
-          height: 24,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: TextField(
-            controller: controller,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(
-              labelText: label,
-              suffixText: 'Гц',
+              child: Text(
+                'КРЕН: ${_roll.toStringAsFixed(1)}°',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 16),
+              ),
             ),
           ),
-        ),
-      ],
+          
+          // Кнопка закрытия
+          Positioned(
+            top: 40,
+            right: 20,
+            child: IconButton(
+              icon: const Icon(Icons.close, color: Colors.white, size: 30),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

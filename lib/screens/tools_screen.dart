@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'vibration_calculator_screen.dart';
-import 'ar_horizon_screen.dart'; // Мы создали его ранее
 
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
@@ -17,14 +16,7 @@ class ToolsScreen extends StatelessWidget {
             title: 'Калькулятор вибраций',
             subtitle: 'Перевод частот (Гц) в обороты двигателя и винта',
             icon: Icons.graphic_eq,
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VibrationCalculatorScreen())),
-          ),
-          const SizedBox(height: 12),
-          _ToolCard(
-            title: 'AR-уровень',
-            subtitle: 'Проверка выставки самолета по линии горизонта',
-            icon: Icons.camera_alt,
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ArHorizonScreen())),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => VibrationCalculatorScreen())),
           ),
         ],
       ),

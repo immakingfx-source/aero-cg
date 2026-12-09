@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   camera: ^0.10.5+9
+  sensors_plus: ^6.0.1
 
   # MVVM: state management
   provider: ^6.1.2
@@ -47,4 +48,3 @@ flutter:
     - family: ReportFont
       fonts:
         - asset: assets/fonts/DejaVuSans.ttf
-sensors_plus: ^6.0.1

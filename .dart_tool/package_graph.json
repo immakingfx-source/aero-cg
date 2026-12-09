@@ -16,6 +16,7 @@
         "pdf",
         "printing",
         "provider",
+        "sensors_plus",
         "speech_to_text"
       ],
       "devDependencies": [
@@ -139,6 +140,15 @@
         "collection",
         "flutter",
         "nested"
+      ]
+    },
+    {
+      "name": "sensors_plus",
+      "version": "6.1.2",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "sensors_plus_platform_interface"
       ]
     },
     {
@@ -497,6 +507,16 @@
       ]
     },
     {
+      "name": "sensors_plus_platform_interface",
+      "version": "2.0.2",
+      "dependencies": [
+        "flutter",
+        "logging",
+        "meta",
+        "plugin_platform_interface"
+      ]
+    },
+    {
       "name": "flutter_plugin_android_lifecycle",
       "version": "2.0.29",
       "dependencies": [
@@ -713,6 +733,11 @@
         "meta",
         "path"
       ]
+    },
+    {
+      "name": "logging",
+      "version": "1.3.0",
+      "dependencies": []
     },
     {
       "name": "stream_transform",
