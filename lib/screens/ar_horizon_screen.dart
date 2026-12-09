@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' show FontFeature;
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -8,11 +9,14 @@ import 'package:sensors_plus/sensors_plus.dart';
 
 import '../theme/app_theme.dart';
 
-/// AR-уровень: камера + акселерометр.
+/// AR-уровень в горизонтальном положении — телефон держат как фотоаппарат,
+/// экраном к себе, длинной стороной вдоль горизонта.
 ///
-/// Крен и тангаж считаются в системе координат экрана, поэтому экран
-/// жёстко фиксирован в портрете: при повороте в ландшафт оси датчика
-/// разворачиваются относительно картинки и формула требует компенсации.
+/// Ось корпуса не совпадает с осью экрана: при повороте в ландшафт система
+/// разворачивает картинку, а датчик продолжает мерить в осях железа. Поэтому
+/// к углу проекции силы тяжести добавляется поправка на текущую ориентацию.
+///
+/// Работает в обоих ландшафтах: поправка определяется по знаку x.
 class ArHorizonScreen extends StatefulWidget {
   const ArHorizonScreen({super.key});
 
@@ -28,27 +32,48 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
 
   StreamSubscription<AccelerometerEvent>? _accelSub;
 
-  /// Перестраиваем только HUD, а не CameraPreview.
-  final ValueNotifier<_Attitude> _attitude =
-      ValueNotifier<_Attitude>(_Attitude.zero);
+  /// Отклонение от заданного угла, градусы. Это рисует painter и читает
+  /// надпись — обновления идут без setState и без перестройки дерева.
+  final ValueNotifier<double> _deviation = ValueNotifier<double>(0);
 
-  final List<double> _rollRaw = [];
-  static const int _bufferSize = 5;
+  /// Угол установки, выставляется крутилкой справа.
+  final ValueNotifier<double> _target = ValueNotifier<double>(0);
 
-  /// Допуск «уровень», градусы. Влияет только на цвет/надпись, не на цифры.
+  /// Поправка на ориентацию экрана: 0 в портрете, ±90 в ландшафте.
+  double _screenOffset = 0;
+
+  /// Сглаженный крен, градусы (сырой, без обнуления и без угла установки).
+  double _rollFiltered = 0;
+
+  /// Обнуление: положение, принятое за ноль.
+  double _rollZero = 0;
+
+  /// Коэффициент экспоненциального сглаживания.
+  ///
+  /// Заменяет прежний буфер из пяти отсчётов: O(1) вместо прохода по
+  /// списку на каждом событии, и нет задержки в 100 мс, из-за которой
+  /// линия «плыла» за телефоном.
+  static const double _alpha = 0.35;
+
+  /// Допуск «уровень», градусы. Влияет только на цвет, не на цифры.
   static const double _levelTolerance = 0.3;
 
-  /// Обнуление: текущее положение принимается за ноль.
-  double _rollZero = 0;
-  double _pitchZero = 0;
+  /// Ниже этого порога не трогаем нотифаер — экономит перерисовки.
+  static const double _deadband = 0.01;
 
-  bool _held = false;
+  /// Минимальная составляющая в плоскости экрана, чтобы определять
+  /// ориентацию. Ниже — считаем, что данных мало, и держим прежнюю.
+  static const double _minInPlane = 3.0;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    // Только ландшафт: инструмент рассчитан на горизонтальное положение.
+    SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
     _initCamera();
     _initSensors();
   }
@@ -109,10 +134,13 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
 
   void _initSensors() {
     _accelSub?.cancel();
-    _rollRaw.clear();
+    _rollFiltered = 0;
 
-    // Ошибки стрима приходят асинхронно, try/catch вокруг listen их не ловит.
-    _accelSub = accelerometerEventStream().listen(
+    // gameInterval = 20 мс (50 Гц). Дефолтный normalInterval — 200 мс,
+    // с ним линия дёргается рывками по пять кадров.
+    _accelSub = accelerometerEventStream(
+      samplingPeriod: SensorInterval.gameInterval,
+    ).listen(
       _onAccel,
       onError: (Object e) {
         if (mounted) {
@@ -125,49 +153,34 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
   }
 
   void _onAccel(AccelerometerEvent e) {
-    if (!mounted) return;
+    final ax = e.x;
+    final ay = e.y;
 
-    // Оси Android/Flutter: x — вправо, y — вверх вдоль экрана, z — на зрителя.
+    // Оси устройства: x — вправо, y — вверх вдоль экрана, z — на зрителя.
+    // Они привязаны к корпусу и не поворачиваются вместе с экраном.
     //
-    // Телефон держат вертикально, как камеру: y ≈ +9.8, z ≈ 0.
-    // Значит крен — это atan2(ax, ay). Формула atan2(ax, az) верна только
-    // для телефона, лежащего экраном вверх, а в этом положении камерой
-    // никуда не смотрят.
-    //
-    // Знаки: опускание ПРАВОГО края даёт отрицательный roll.
-    final roll = math.atan2(e.x, e.y) * 180 / math.pi;
-
-    // Тангаж: куда смотрит камера — вверх или вниз.
-    // Камера вверх => положительный.
-    final pitch =
-        math.atan2(-e.z, math.sqrt(e.x * e.x + e.y * e.y)) * 180 / math.pi;
-
-    _pushRoll(roll);
-
-    final avgRoll = _rollRaw.reduce((a, b) => a + b) / _rollRaw.length;
-
-    if (_held) return;
-    _attitude.value = _Attitude(
-      avgRoll - _rollZero,
-      pitch - _pitchZero,
-    );
-  }
-
-  /// Кладёт угол в буфер, разворачивая через ±180.
-  ///
-  /// Без этого усреднение на границе −180/+180 даёт скачок: среднее от
-  /// −179 и +179 равно нулю, а не 180.
-  void _pushRoll(double raw) {
-    if (_rollRaw.isNotEmpty) {
-      final prev = _rollRaw.last;
-      if (raw - prev > 180) {
-        raw -= 360;
-      } else if (raw - prev < -180) {
-        raw += 360;
+    // В ландшафте «верх мира» лежит вдоль ±x, поэтому atan2(x, y) без
+    // поправки даёт ±90 на ровном телефоне. Поправка снимает эти 90°.
+    final inPlane = math.max(ax.abs(), ay.abs());
+    if (inPlane >= _minInPlane) {
+      // y доминирует — телефон вертикально; x доминирует — горизонтально,
+      // и знак x говорит, каким боком повернули.
+      final next = ay.abs() >= ax.abs() ? 0.0 : (ax < 0 ? 90.0 : -90.0);
+      if (next != _screenOffset) {
+        _screenOffset = next;
+        // Смена ориентации сдвигает угол сразу на 90°: сглаживаем заново,
+        // иначе линия секунду ползёт через полэкрана.
+        _rollFiltered = math.atan2(ax, ay) * 180 / math.pi + _screenOffset;
       }
     }
-    _rollRaw.add(raw);
-    if (_rollRaw.length > _bufferSize) _rollRaw.removeAt(0);
+
+    final raw = math.atan2(ax, ay) * 180 / math.pi + _screenOffset;
+    _rollFiltered += (raw - _rollFiltered) * _alpha;
+
+    final next = _rollFiltered - _rollZero - _target.value;
+    if ((next - _deviation.value).abs() > _deadband) {
+      _deviation.value = next;
+    }
   }
 
   // ------------------------------------------------------------- lifecycle
@@ -196,7 +209,8 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
     WidgetsBinding.instance.removeObserver(this);
     _accelSub?.cancel();
     _controller?.dispose();
-    _attitude.dispose();
+    _deviation.dispose();
+    _target.dispose();
     SystemChrome.setPreferredOrientations(const [
       DeviceOrientation.portraitUp,
       DeviceOrientation.landscapeLeft,
@@ -207,16 +221,17 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
 
   // ------------------------------------------------------------------- ui
 
+  /// Текущее положение принимаем за ноль. Угол установки не трогаем:
+  /// это отдельная настройка.
   void _zeroHere() {
-    final current = _attitude.value;
-    // current уже с вычтенным смещением, поэтому новое смещение = сырое.
-    _rollZero += current.roll;
-    _pitchZero += current.pitch;
-    _attitude.value = _Attitude.zero;
+    _rollZero += _deviation.value + _target.value;
+    _deviation.value = 0;
+    HapticFeedback.mediumImpact();
   }
 
-  void _toggleHold() {
-    setState(() => _held = !_held);
+  void _setTarget(double value) {
+    _target.value = value;
+    _deviation.value = _rollFiltered - _rollZero - value;
   }
 
   @override
@@ -255,114 +270,72 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    final controller = _controller!;
-
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          Positioned.fill(child: _buildPreview(controller)),
+          Positioned.fill(child: _buildPreview(_controller!)),
 
+          // Линия. CustomPaint с repaint: не перестраивает дерево виджетов
+          // ни на одном отсчёте датчика — painter просто перерисовывается.
           Positioned.fill(
-            child: ValueListenableBuilder<_Attitude>(
-              valueListenable: _attitude,
-              builder: (context, value, _) {
-                final level = value.isLevel(_levelTolerance);
-                return CustomPaint(
-                  painter: _HorizonPainter(
-                    roll: value.roll,
-                    pitch: value.pitch,
-                    color: level
-                        ? AppColors.neon
-                        : AppColors.amber.withValues(alpha: 0.9),
-                  ),
-                );
-              },
+            child: RepaintBoundary(
+              child: CustomPaint(
+                painter: _HorizonPainter(
+                  deviation: _deviation,
+                  tolerance: _levelTolerance,
+                ),
+              ),
             ),
           ),
 
-          Positioned(
-            bottom: 24,
-            left: 16,
-            right: 16,
-            child: ValueListenableBuilder<_Attitude>(
-              valueListenable: _attitude,
-              builder: (context, value, _) {
-                final level = value.isLevel(_levelTolerance);
-                return Column(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 12),
-                      decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.6),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: level ? AppColors.neon : AppColors.line,
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          Text(
-                            level
-                                ? 'УРОВЕНЬ'
-                                : 'КРЕН ${value.roll.toStringAsFixed(1)}°   '
-                                    'ТАНГАЖ ${value.pitch.toStringAsFixed(1)}°',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: level ? AppColors.neon : Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.4,
-                            ),
-                          ),
-                          if (level)
-                            Text(
-                              '${value.roll.toStringAsFixed(1)}° / '
-                              '${value.pitch.toStringAsFixed(1)}°',
-                              style: const TextStyle(
-                                color: AppColors.silverDim,
-                                fontSize: 13,
-                              ),
-                            ),
-                        ],
+          Positioned.fill(
+            child: SafeArea(
+              minimum: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Stack(
+                children: [
+                  // Крутилка угла установки.
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: ValueListenableBuilder<double>(
+                      valueListenable: _target,
+                      builder: (context, value, _) => _AngleDial(
+                        value: value,
+                        onChanged: _setTarget,
+                        onReset: () => _setTarget(0),
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton.icon(
+                  ),
+
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _Readout(deviation: _deviation, target: _target),
+                          const SizedBox(width: 12),
+                          OutlinedButton.icon(
                             onPressed: _zeroHere,
                             icon: const Icon(Icons.my_location, size: 18),
                             label: const Text('ОБНУЛИТЬ'),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: _toggleHold,
-                            icon: Icon(
-                              _held ? Icons.play_arrow : Icons.pause,
-                              size: 18,
-                            ),
-                            label: Text(_held ? 'ПРОДОЛЖИТЬ' : 'ЗАМЕРЕТЬ'),
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ],
-                );
-              },
-            ),
-          ),
+                  ),
 
-          Positioned(
-            top: 40,
-            right: 12,
-            child: IconButton(
-              icon: const Icon(Icons.close, color: Colors.white, size: 30),
-              onPressed: () => Navigator.pop(context),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: IconButton(
+                      icon: const Icon(Icons.close,
+                          color: Colors.white, size: 28),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -376,13 +349,14 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
     final size = controller.value.previewSize;
     if (size == null) return CameraPreview(controller);
 
-    // previewSize приходит в ландшафтной ориентации — стороны меняем.
+    // previewSize приходит в ландшафтной ориентации — стороны не меняем,
+    // экран и так горизонтальный.
     return ClipRect(
       child: FittedBox(
         fit: BoxFit.cover,
         child: SizedBox(
-          width: size.height,
-          height: size.width,
+          width: size.width,
+          height: size.height,
           child: CameraPreview(controller),
         ),
       ),
@@ -390,174 +364,293 @@ class _ArHorizonScreenState extends State<ArHorizonScreen>
   }
 }
 
-// ------------------------------------------------------------------- model
+// ------------------------------------------------------------------ readout
 
-class _Attitude {
-  final double roll;
-  final double pitch;
+class _Readout extends StatelessWidget {
+  const _Readout({required this.deviation, required this.target});
 
-  const _Attitude(this.roll, this.pitch);
+  final ValueListenable<double> deviation;
+  final ValueListenable<double> target;
 
-  static const zero = _Attitude(0, 0);
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<double>(
+      valueListenable: deviation,
+      builder: (context, d, _) {
+        final level = d.abs() <= _ArHorizonScreenState._levelTolerance;
+        final t = target.value;
 
-  bool isLevel(double tolerance) =>
-      roll.abs() <= tolerance && pitch.abs() <= tolerance;
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.62),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: level ? AppColors.neon : AppColors.line,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (t != 0) ...[
+                Text(
+                  'ЦЕЛЬ ${t.toStringAsFixed(1)}°',
+                  style: const TextStyle(
+                    color: AppColors.silverDim,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(width: 14),
+              ],
+              Text(
+                level ? 'УРОВЕНЬ' : '${d > 0 ? '+' : ''}${d.toStringAsFixed(1)}°',
+                style: TextStyle(
+                  color: level ? AppColors.neon : Colors.white,
+                  fontSize: level ? 18 : 22,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.4,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+// -------------------------------------------------------------------- dial
+
+/// Крутилка угла установки. Тянем по кругу, шаг 0.5°, двойной тап — сброс.
+class _AngleDial extends StatefulWidget {
+  const _AngleDial({
+    required this.value,
+    required this.onChanged,
+    required this.onReset,
+  });
+
+  final double value;
+  final ValueChanged<double> onChanged;
+  final VoidCallback onReset;
+
+  static const double size = 92;
+  static const double min = -30;
+  static const double max = 30;
+  static const double step = 0.5;
+
+  @override
+  State<_AngleDial> createState() => _AngleDialState();
+}
+
+class _AngleDialState extends State<_AngleDial> {
+  double? _lastPointer;
+
+  double _angleAt(Offset local) {
+    const c = Offset(_AngleDial.size / 2, _AngleDial.size / 2);
+    return math.atan2(local.dy - c.dy, local.dx - c.dx);
+  }
+
+  void _update(Offset local) {
+    final a = _angleAt(local);
+    final prev = _lastPointer;
+    _lastPointer = a;
+    if (prev == null) return;
+
+    var delta = a - prev;
+    // Переход через ±π: иначе на развороте прилетает скачок на 360°.
+    if (delta > math.pi) delta -= 2 * math.pi;
+    if (delta < -math.pi) delta += 2 * math.pi;
+
+    final raw = widget.value + delta * 180 / math.pi;
+    final snapped = ((raw / _AngleDial.step).round() * _AngleDial.step)
+        .clamp(_AngleDial.min, _AngleDial.max)
+        .toDouble();
+
+    if (snapped != widget.value) {
+      HapticFeedback.selectionClick();
+      widget.onChanged(snapped);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: _AngleDial.size,
+      height: _AngleDial.size,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onPanStart: (d) => _lastPointer = _angleAt(d.localPosition),
+        onPanUpdate: (d) => _update(d.localPosition),
+        onPanEnd: (_) => _lastPointer = null,
+        onPanCancel: () => _lastPointer = null,
+        onDoubleTap: widget.onReset,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _DialPainter(value: widget.value),
+              ),
+            ),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  widget.value == 0
+                      ? '0°'
+                      : '${widget.value > 0 ? '+' : ''}'
+                          '${widget.value.toStringAsFixed(1)}°',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+                const Text(
+                  'УГОЛ',
+                  style: TextStyle(
+                    color: AppColors.silverDim,
+                    fontSize: 9,
+                    letterSpacing: 1.2,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DialPainter extends CustomPainter {
+  const _DialPainter({required this.value});
+
+  final double value;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - 2;
+
+    final plate = Paint()
+      ..color = Colors.black.withValues(alpha: 0.55)
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(center, radius - 3, plate);
+
+    final ring = Paint()
+      ..color = value == 0
+          ? Colors.white.withValues(alpha: 0.35)
+          : AppColors.neon.withValues(alpha: 0.7)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6;
+    canvas.drawCircle(center, radius - 3, ring);
+
+    // Засечки через 5°, длинные — на десятках.
+    for (var deg = -30; deg <= 30; deg += 5) {
+      final a = (deg - 90) * math.pi / 180;
+      final major = deg % 10 == 0;
+      final outer = radius - 6;
+      final inner = outer - (major ? 9 : 5);
+
+      final p = Paint()
+        ..color = Colors.white.withValues(alpha: major ? 0.55 : 0.28)
+        ..strokeWidth = major ? 1.6 : 1.2
+        ..strokeCap = StrokeCap.round;
+
+      canvas.drawLine(
+        center + Offset(math.cos(a) * inner, math.sin(a) * inner),
+        center + Offset(math.cos(a) * outer, math.sin(a) * outer),
+        p,
+      );
+    }
+
+    // Указатель текущего угла.
+    final a = (value - 90) * math.pi / 180;
+    final pointer = Paint()
+      ..color = AppColors.neon
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(
+      center + Offset(math.cos(a) * (radius - 20), math.sin(a) * (radius - 20)),
+      center + Offset(math.cos(a) * (radius - 8), math.sin(a) * (radius - 8)),
+      pointer,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _DialPainter old) => old.value != value;
 }
 
 // ----------------------------------------------------------------- painter
 
 class _HorizonPainter extends CustomPainter {
-  final double roll;
-  final double pitch;
-  final Color color;
+  _HorizonPainter({required this.deviation, required this.tolerance})
+      : super(repaint: deviation);
 
-  /// Доля высоты экрана на градус тангажа. Привязано к размеру, чтобы на
-  /// телефоне с другим экраном шкала читалась одинаково.
-  static const double _pitchFactor = 0.012;
-
-  /// Дальше этого линия не уходит, иначе уезжает под кнопки.
-  static const double _pitchLimit = 0.42;
-
-  _HorizonPainter({
-    required this.roll,
-    required this.pitch,
-    required this.color,
-  });
+  final ValueListenable<double> deviation;
+  final double tolerance;
 
   @override
   void paint(Canvas canvas, Size size) {
+    final d = deviation.value;
+    final level = d.abs() <= tolerance;
+    final color = level ? AppColors.neon : AppColors.amber;
+
     final cx = size.width / 2;
     final cy = size.height / 2;
+    final half =
+        math.sqrt(size.width * size.width + size.height * size.height) / 2;
 
-    final ppd = size.height * _pitchFactor; // пикселей на градус
-    final offset = (pitch * ppd)
-        .clamp(-size.height * _pitchLimit, size.height * _pitchLimit);
-    final lineY = cy + offset;
+    canvas.save();
+    // Начало координат — центр экрана, поэтому проём всегда в центре:
+    // он не зависит ни от угла, ни от вертикального смещения.
+    canvas.translate(cx, cy);
 
-    // 1. Неподвижная шкала тангажа по краям.
-    //    Она не вращается и не ездит — линия движется относительно неё,
-    //    поэтому видно, на сколько градусов ушла.
-    _drawPitchScale(canvas, size, cy, ppd);
+    // ЗНАК. Отрицательный угол в Flutter — поворот против часовой. Если
+    // телефон ушёл по часовой, горизонт в кадре уходит против часовой,
+    // и линия должна идти за ним.
+    canvas.rotate(d * math.pi / 180);
 
-    // 2. Линия горизонта: перенос и поворот независимы, поэтому линия
-    //    всегда остаётся горизонтальной в мире, а по тангажу уезжает
-    //    от центра, не наклоняясь.
-    _drawHorizon(canvas, size, cx, lineY);
-
-    // 3. Неподвижное перекрестие центра.
-    _drawCrosshair(canvas, size, offset.abs() < 2);
-  }
-
-  void _drawHorizon(Canvas canvas, Size size, double cx, double lineY) {
-    final half = math.sqrt(size.width * size.width +
-            size.height * size.height) /
-        2;
+    const gap = 58.0;
 
     final shadow = Paint()
-      ..color = Colors.black.withValues(alpha: 0.5)
-      ..strokeWidth = 5
+      ..color = Colors.black.withValues(alpha: 0.55)
+      ..strokeWidth = 6
       ..strokeCap = StrokeCap.round;
 
     final line = Paint()
       ..color = color
-      ..strokeWidth = 2.5
+      ..strokeWidth = 3
       ..strokeCap = StrokeCap.round;
 
-    canvas.save();
-    canvas.translate(cx, lineY);
-
-    // ЗНАК. Опускание правого края телефона даёт отрицательный roll, а
-    // горизонт в кадре при этом ПОДНИМАЕТСЯ вправо, то есть изображение
-    // поворачивается против часовой. В Flutter отрицательный угол и есть
-    // поворот против часовой, поэтому минус здесь нельзя: с ним линия
-    // уходила вслед за телефоном и ошибка удваивалась.
-    canvas.rotate(roll * math.pi / 180);
-
-    const gap = 46.0;
-    // Тень под линией — иначе на светлом небе её не видно.
     canvas.drawLine(Offset(-half, 0), Offset(-gap, 0), shadow);
     canvas.drawLine(Offset(gap, 0), Offset(half, 0), shadow);
     canvas.drawLine(Offset(-half, 0), Offset(-gap, 0), line);
     canvas.drawLine(Offset(gap, 0), Offset(half, 0), line);
 
-    // Плечики у разрыва: помогают глазу поймать линию на пёстром фоне.
-    const shoulder = 14.0;
-    canvas.drawLine(
-        Offset(-gap, 0), Offset(-gap, -shoulder), line);
-    canvas.drawLine(
-        Offset(gap, 0), Offset(gap, shoulder), line);
+    // Плечики у проёма, оба вверх — линия остаётся симметричной.
+    const shoulder = 13.0;
+    canvas.drawLine(Offset(-gap, 0), Offset(-gap, -shoulder), line);
+    canvas.drawLine(Offset(gap, 0), Offset(gap, -shoulder), line);
 
     canvas.restore();
-  }
 
-  void _drawPitchScale(Canvas canvas, Size size, double cy, double ppd) {
-    final mark = Paint()
-      ..color = Colors.white.withValues(alpha: 0.38)
-      ..strokeWidth = 1.3
-      ..strokeCap = StrokeCap.round;
-
-    const labelStyle = TextStyle(
-      color: Color(0x99FFFFFF),
-      fontSize: 11,
-      fontWeight: FontWeight.w600,
-    );
-
-    const inset = 10.0;
-    const top = 100.0;    // не залезаем под крестик закрытия
-    const bottom = 150.0; // и под панель снизу
-
-    for (var deg = -30; deg <= 30; deg += 5) {
-      if (deg == 0) continue;
-      final y = cy + deg * ppd;
-      if (y < top || y > size.height - bottom) continue;
-
-      final major = deg % 10 == 0;
-      final len = major ? 16.0 : 9.0;
-
-      canvas.drawLine(
-          Offset(inset, y), Offset(inset + len, y), mark);
-      canvas.drawLine(Offset(size.width - inset - len, y),
-          Offset(size.width - inset, y), mark);
-
-      if (!major) continue;
-
-      final tp = TextPainter(
-        text: TextSpan(text: deg.abs().toString(), style: labelStyle),
-        textDirection: TextDirection.ltr,
-      )..layout();
-
-      tp.paint(canvas, Offset(inset + len + 5, y - tp.height / 2));
-      tp.paint(canvas,
-          Offset(size.width - inset - len - 5 - tp.width, y - tp.height / 2));
-    }
-
-    // Нулевая засечка — ярче остальных, это цель.
-    final zero = Paint()
-      ..color = Colors.white.withValues(alpha: 0.75)
-      ..strokeWidth = 2
-      ..strokeCap = StrokeCap.round;
-
-    canvas.drawLine(Offset(inset, cy), Offset(inset + 24, cy), zero);
-    canvas.drawLine(Offset(size.width - inset - 24, cy),
-        Offset(size.width - inset, cy), zero);
-  }
-
-  void _drawCrosshair(Canvas canvas, Size size, bool atCenter) {
+    // Неподвижное перекрестие в центре — цель, к которой ведут линию.
     final cross = Paint()
-      ..color = Colors.white.withValues(alpha: atCenter ? 0.9 : 0.45)
+      ..color = Colors.white.withValues(alpha: level ? 0.85 : 0.4)
       ..strokeWidth = 1.4
       ..strokeCap = StrokeCap.round;
 
-    const arm = 16.0;
-    const gap = 8.0;
-    final cx = size.width / 2;
-    final cy = size.height / 2;
-
-    canvas.drawLine(Offset(cx - arm, cy), Offset(cx - gap, cy), cross);
-    canvas.drawLine(Offset(cx + gap, cy), Offset(cx + arm, cy), cross);
+    canvas.drawLine(Offset(cx - 26, cy), Offset(cx - 10, cy), cross);
+    canvas.drawLine(Offset(cx + 10, cy), Offset(cx + 26, cy), cross);
   }
 
+  // Перерисовкой управляет notifier через repaint:, сравнивать нечего.
   @override
-  bool shouldRepaint(covariant _HorizonPainter old) =>
-      old.roll != roll || old.pitch != pitch || old.color != color;
+  bool shouldRepaint(covariant _HorizonPainter old) => false;
 }

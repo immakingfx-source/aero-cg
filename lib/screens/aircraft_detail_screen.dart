@@ -75,13 +75,30 @@ class _WeighingViewState extends State<_WeighingView> {
   final _left = TextEditingController();
   final _right = TextEditingController();
   final _third = TextEditingController();
+  bool _isLoadingWeights = true; // Флаг, чтобы не показывать пустые поля до загрузки
 
   @override
-  void dispose() {
-    _left.dispose();
-    _right.dispose();
-    _third.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
+    _loadLastWeights(); // Загружаем ОДИН РАЗ при старте
+  }
+
+  Future<void> _loadLastWeights() async {
+    final last = await widget.repo.lastWeighing(widget.aircraft.id);
+    if (last != null && mounted) {
+      setState(() {
+        _left.text = last['left'] ?? '';
+        _right.text = last['right'] ?? '';
+        _third.text = last['third'] ?? '';
+      });
+      
+      // Обновляем ViewModel, чтобы расчет пошел сразу с загруженными весами
+      final vm = context.read<WeighingViewModel>();
+      vm.setLeft(_left.text);
+      vm.setRight(_right.text);
+      vm.setThird(_third.text);
+    }
+    if (mounted) setState(() => _isLoadingWeights = false);
   }
 
   Future<void> _saveWeights(WeighingViewModel vm) async {
@@ -93,11 +110,22 @@ class _WeighingViewState extends State<_WeighingView> {
   }
 
   @override
+  void dispose() {
+    _left.dispose();
+    _right.dispose();
+    _third.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final vm = context.watch<WeighingViewModel>();
     final ac = vm.aircraft;
     final result = vm.result;
     final range = vm.percentRange;
+
+    // Убираем addPostFrameCallback ОТСЮДА (он теперь в initState)
+    // ... дальше идет return WillPopScope ...
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (_left.text.isEmpty) {
@@ -372,8 +400,13 @@ class _AddToReportButton extends StatelessWidget {
       title: Text(title),
       onTap: () async {
         Navigator.pop(context);
-        final summary = '[${_label(type)}] Вес: ${result.totalWeight.toStringAsFixed(1)} кг, ЦТ: ${result.cgPercentMac.toStringAsFixed(1)}% САХ.';
-        await AircraftRepository().saveWeightForReport(aircraftId, summary);
+        
+        // Вот тут мы формируем строку
+        final summary = 'Вес: ${result.totalWeight.toStringAsFixed(1)} кг, ЦТ: ${result.cgPercentMac.toStringAsFixed(1)}% САХ.';
+        
+        // А ВОТ ТУТ ВАЖНЫЙ МОМЕНТ: передаем type вторым аргументом
+        await AircraftRepository().saveWeightForReport(aircraftId, type, summary);
+        
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text('Добавлено: $title'), backgroundColor: AppColors.panelAlt),

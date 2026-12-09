@@ -92,12 +92,13 @@ class InspectionViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       // Получаем веса перед генерацией PDF
-      final weights = await _aircraftRepo.getWeightsForReport(aircraft.id);
-      
+      final weightsMap = await _aircraftRepo.getWeightsForReport(aircraft.id);
+      final weightsList = weightsMap.values.toList();
+
       await _pdf.shareReport(
-        aircraft: aircraft, 
-        inspections: _items,
-        weights: weights, // <-- ПЕРЕДАЕМ ВЕСА
+       aircraft: aircraft, 
+       inspections: _items,
+       weights: weightsList,
       );
     } catch (e) {
       _error = 'Не удалось сформировать PDF: $e';

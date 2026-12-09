@@ -142,10 +142,21 @@ class CgCalculator {
     final hasEnvelope = ac.envelope.length >= 3;
     final hasLimits = ac.macLength > 0 && ac.cgLimitAft > ac.cgLimitForward;
 
-    if (hasEnvelope) {
+        if (hasEnvelope) {
       if (!isInside(arm, weight, ac.envelope)) return CgStatus.outOfEnvelope;
+      
       final d = _distanceToEdge(arm, weight, ac.envelope);
-      return d < 5.0 ? CgStatus.nearLimit : CgStatus.ok;
+      
+      // Считаем ширину конверта
+      final xs = ac.envelope.map((e) => e.arm).toList();
+      final maxX = xs.reduce((a, b) => a > b ? a : b);
+      final minX = xs.reduce((a, b) => a < b ? a : b);
+      final width = maxX - minX;
+      
+      // Порог 5% от ширины конверта
+      final threshold = width * 0.05; 
+      
+      return d < threshold ? CgStatus.nearLimit : CgStatus.ok;
     }
 
     if (hasLimits) {

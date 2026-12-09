@@ -119,7 +119,7 @@ class PdfService {
     );
   }
 
-  pw.Widget _header(MyAircraft ac, String engineer) => pw.Column(
+    pw.Widget _header(MyAircraft ac) => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
           pw.Text('ОТЧЁТ ОБ ОСМОТРЕ',
@@ -142,8 +142,7 @@ class PdfService {
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
-                    _kv('Инженер', engineer),
-                    _kv('Дата', _stamp(DateTime.now())),
+                    _kv('Дата', _stamp(DateTime.now())), // Дата осталась
                     _kv('MTOW', '${ac.mtow.toStringAsFixed(0)} кг'),
                   ],
                 ),
@@ -236,22 +235,20 @@ class PdfService {
                       ))
                   .toList(),
             ),
-          pw.SizedBox(height: 10),
+                    pw.SizedBox(height: 10),
           pw.Row(
             children: [
-              pw.Expanded(
-                child: pw.Container(
-                  height: 22,
-                  decoration: const pw.BoxDecoration(
-                    border: pw.Border(
-                        bottom: pw.BorderSide(
-                            color: PdfColors.grey500, width: 0.5)),
-                  ),
+              // Квадратик для ручной галочки
+              pw.Container(
+                width: 12,
+                height: 12,
+                decoration: pw.BoxDecoration(
+                  border: pw.Border.all(color: PdfColors.black, width: 1),
                 ),
               ),
-              pw.SizedBox(width: 10),
-              pw.Text('подпись инженера',
-                  style: pw.TextStyle(fontSize: 8, color: PdfColors.grey600)),
+              pw.SizedBox(width: 6),
+              pw.Text('Исправлено',
+                  style: pw.TextStyle(fontSize: 10, color: PdfColors.black)),
             ],
           ),
         ],

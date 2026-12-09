@@ -68,14 +68,18 @@ class JsonStore {
     return decoded is Map<String, dynamic> ? decoded : <String, dynamic>{};
   }
 
-  /// Атомарная запись: сначала .tmp, потом переименование.
+  /// Атомарная запись: сначала пишем в .tmp, потом переименовываем.
   Future<void> write(String fileName, Map<String, dynamic> data) async {
     final dir = await directory;
     final file = File(p.join(dir.path, fileName));
     final tmp = File('${file.path}.tmp');
     const encoder = JsonEncoder.withIndent('  ');
+    
+    // 1. Пишем данные во временный файл
     await tmp.writeAsString(encoder.convert(data), flush: true);
-    if (await file.exists()) await file.delete();
+    
+    // 2. Атомарно переименовываем tmp в основной файл
+    // Это защищает от потери данных, если телефон выключится в момент записи.
     await tmp.rename(file.path);
   }
 
