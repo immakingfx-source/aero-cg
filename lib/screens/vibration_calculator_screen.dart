@@ -14,6 +14,18 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
   final _freq3 = TextEditingController();
   
   bool _isRotax = true;
+  
+  // Выбор двигателя для Ротакса
+  String _selectedEngine = '912 S (100 л.с.)';
+  final Map<String, double> _rotaxEngines = {
+    '912 (80 л.с., 2.27)': 2.27,
+    '912 (80 л.с., 2.43)': 2.43,
+    '912 S / 912 iS (100 л.с.)': 2.43,
+    '914 (115 л.с.)': 2.43,
+    '915 iS (141 л.с.)': 2.54,
+    '916 iS (160 л.с.)': 2.54,
+  };
+
   int _cylinders = 4;
   int _blades = 3;
   
@@ -27,7 +39,7 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
     if (f1 == 0 && f2 == 0 && f3 == 0) return;
     
     List<double> freqs = [f1, f2, f3].where((f) => f > 0).toList();
-    freqs.sort((a, b) => b.compareTo(a)); // Сортируем по убыванию
+    freqs.sort((a, b) => b.compareTo(a));
 
     StringBuffer sb = StringBuffer();
     
@@ -36,22 +48,29 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
       sb.writeln('• $f Гц = ${rpm.toStringAsFixed(0)} об/мин');
       
       if (_isRotax) {
-        // Ротакс: редуктор 2.43
-        double propRpm = rpm / 2.43;
-        sb.writeln('   → Винт: ${propRpm.toStringAsFixed(0)} об/мин');
-        if ((rpm - 3000).abs() < 500) {
+        double gearRatio = _rotaxEngines[_selectedEngine] ?? 2.43;
+        double propRpm = rpm / gearRatio;
+        sb.writeln('   → Винт: ${propRpm.toStringAsFixed(0)} об/мин (ред. $gearRatio)');
+        
+        // Проверка на дурака для Ротакса (макс 5800)
+        if (rpm > 6000) {
+          sb.writeln('   ⚠ ВНИМАНИЕ: Обороты выше 6000! Это нехарактерно для Ротакса.');
+          sb.writeln('   Возможно, это вибрация от подшипника или ошибка ввода.');
+        } else if (rpm > 2000 && rpm < 5800) {
           sb.writeln('   (Похоже на частоту вспышек двигателя)');
         }
       } else {
-        // Лайкоминг/Континенталь: прямой привод
-        if (rpm > 2000 && rpm < 2800) {
+        // Не Ротакс (Лайкоминг/Континенталь, макс 2700)
+        if (rpm > 3000) {
+          sb.writeln('   ⚠ ВНИМАНИЕ: Обороты выше 3000! Это нехарактерно для Лайкоминга/Континенталя.');
+          sb.writeln('   Возможно, это вибрация от другого узла или ошибка ввода.');
+        } else if (rpm > 1000 && rpm < 2800) {
           sb.writeln('   (Похоже на обороты двигателя)');
         }
       }
       sb.writeln();
     }
 
-    // Проверка на разброс (два близких пика)
     if (freqs.length >= 2) {
       double diff = (freqs[0] - freqs[1]).abs();
       if (diff < 1.5) {
@@ -78,7 +97,12 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // 1. Выбор двигателя
+          const Text(
+            '💡 Рекомендуемые обороты: Ротакс 2000–2200, Лайкоминг 1000–1500',
+            style: TextStyle(fontSize: 12, color: AppColors.amber, fontStyle: FontStyle.italic),
+          ),
+          const SizedBox(height: 16),
+          
           Row(
             children: [
               ChoiceChip(
@@ -96,12 +120,20 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
           ),
           const SizedBox(height: 16),
           
-          // 2. Лопасти и Цилиндры (два поля в ряд)
+          if (_isRotax)
+            DropdownButtonFormField<String>(
+              value: _selectedEngine,
+              decoration: const InputDecoration(labelText: 'Модель двигателя (редуктор)'),
+              items: _rotaxEngines.keys.map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
+              onChanged: (v) => setState(() => _selectedEngine = v!),
+            ),
+          
+          const SizedBox(height: 16),
           Row(
             children: [
               Expanded(
                 child: DropdownButtonFormField<int>(
-                  initialValue: _blades,
+                  value: _blades,
                   decoration: const InputDecoration(labelText: 'Лопастей'),
                   items: [2, 3, 4, 5].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
                   onChanged: (v) => setState(() => _blades = v!),
@@ -110,7 +142,7 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
               const SizedBox(width: 16),
               Expanded(
                 child: DropdownButtonFormField<int>(
-                  initialValue: _cylinders,
+                  value: _cylinders,
                   decoration: const InputDecoration(labelText: 'Цилиндров'),
                   items: [2, 4, 6, 8].map((e) => DropdownMenuItem(value: e, child: Text('$e'))).toList(),
                   onChanged: (v) => setState(() => _cylinders = v!),
@@ -119,8 +151,6 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
             ],
           ),
           const SizedBox(height: 24),
-
-          // 3. Ввод трех частот (карточки с цветными кружками)
           const Text('Введите три параметра с прибора (Гц):', style: TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 12),
           _FrequencyInput(label: 'Параметр 1', color: Colors.pinkAccent, controller: _freq1),
@@ -157,7 +187,6 @@ class _VibrationCalculatorScreenState extends State<VibrationCalculatorScreen> {
   }
 }
 
-// Виджет для поля ввода с цветным кружком (как в DynaVibe)
 class _FrequencyInput extends StatelessWidget {
   final String label;
   final Color color;
@@ -176,24 +205,16 @@ class _FrequencyInput extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Цветной кружок
           Container(
             width: 20,
             height: 20,
             decoration: BoxDecoration(
               color: color,
               shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.5),
-                  blurRadius: 6,
-                  spreadRadius: 1,
-                )
-              ],
+              boxShadow: [BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 6, spreadRadius: 1)],
             ),
           ),
           const SizedBox(width: 16),
-          // Само поле ввода
           Expanded(
             child: TextField(
               controller: controller,

@@ -177,7 +177,7 @@ class PdfService {
     );
   }
 
-  pw.Widget _defectCard(Inspection item, List<pw.ImageProvider> images) {
+    pw.Widget _defectCard(Inspection item, List<pw.ImageProvider> images) {
     final color = switch (item.severity) {
       'critical' => PdfColors.red700,
       'warning' => PdfColors.orange700,
@@ -189,9 +189,15 @@ class PdfService {
       _ => 'ИНФО',
     };
 
+    // Берем только первую картинку (если есть), чтобы не ломать верстку
+    pw.ImageProvider? mainImage;
+    if (images.isNotEmpty) {
+      mainImage = images.first;
+    }
+
     return pw.Container(
       margin: const pw.EdgeInsets.only(bottom: 12),
-      padding: const pw.EdgeInsets.all(10),
+      padding: const pw.EdgeInsets.all(8),
       decoration: pw.BoxDecoration(
         border: pw.Border.all(color: PdfColors.grey400, width: 0.6),
         borderRadius: pw.BorderRadius.circular(4),
@@ -199,56 +205,62 @@ class PdfService {
       child: pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
+          // Шапка с бейджем и датой
           pw.Row(
             children: [
               pw.Container(
-                padding:
-                    const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: pw.BoxDecoration(
                   color: color,
                   borderRadius: pw.BorderRadius.circular(3),
                 ),
-                child: pw.Text(label,
-                    style: pw.TextStyle(fontSize: 7, color: PdfColors.white)),
+                child: pw.Text(label, style: pw.TextStyle(fontSize: 7, color: PdfColors.white)),
               ),
               pw.SizedBox(width: 8),
-              pw.Text(_stamp(item.date),
-                  style: pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
+              pw.Text(_stamp(item.date), style: pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
             ],
           ),
-          pw.SizedBox(height: 6),
-          pw.Text(item.text, style: const pw.TextStyle(fontSize: 11)),
-          if (images.isNotEmpty) pw.SizedBox(height: 8),
-          if (images.isNotEmpty)
-            pw.Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: images
-                  .map((img) => pw.Container(
-                        height: 110,
-                        width: 310,
-                        decoration: pw.BoxDecoration(
-                          border: pw.Border.all(
-                              color: PdfColors.grey400, width: 0.5),
-                        ),
-                        child: pw.Image(img, fit: pw.BoxFit.contain),
-                      ))
-                  .toList(),
-            ),
-                    pw.SizedBox(height: 10),
+          pw.SizedBox(height: 8),
+
+          // Основная строка: Картинка | Текст | Чекбокс
           pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              // Квадратик для ручной галочки
-              pw.Container(
-                width: 12,
-                height: 12,
-                decoration: pw.BoxDecoration(
-                  border: pw.Border.all(color: PdfColors.black, width: 1),
+              // 1. Левая колонка: Картинка (или пусто)
+              if (mainImage != null) ...[
+                pw.Container(
+                  width: 180,
+                  height: 140,
+                  decoration: pw.BoxDecoration(
+                    border: pw.Border.all(color: PdfColors.grey300, width: 0.5),
+                  ),
+                  child: pw.Image(mainImage, fit: pw.BoxFit.contain),
                 ),
+                pw.SizedBox(width: 10),
+              ] else ...[
+                pw.SizedBox(width: 10), // Пустое место для выравнивания
+              ],
+
+              // 2. Центральная колонка: Текст
+              pw.Expanded(
+                child: pw.Text(item.text, style: const pw.TextStyle(fontSize: 11)),
               ),
-              pw.SizedBox(width: 6),
-              pw.Text('Исправлено',
-                  style: pw.TextStyle(fontSize: 10, color: PdfColors.black)),
+              pw.SizedBox(width: 10),
+
+              // 3. Правая колонка: Чекбокс
+              pw.Column(
+                children: [
+                  pw.Container(
+                    width: 12,
+                    height: 12,
+                    decoration: pw.BoxDecoration(
+                      border: pw.Border.all(color: PdfColors.black, width: 1),
+                    ),
+                  ),
+                  pw.SizedBox(height: 2),
+                  pw.Text('Испр.', style: pw.TextStyle(fontSize: 7, color: PdfColors.grey600)),
+                ],
+              ),
             ],
           ),
         ],
