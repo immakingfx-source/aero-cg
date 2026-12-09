@@ -227,12 +227,12 @@ class PdfService {
               children: images
                   .map((img) => pw.Container(
                         height: 110,
-                        width: 110,
+                        width: 310,
                         decoration: pw.BoxDecoration(
                           border: pw.Border.all(
                               color: PdfColors.grey400, width: 0.5),
                         ),
-                        child: pw.Image(img, fit: pw.BoxFit.cover),
+                        child: pw.Image(img, fit: pw.BoxFit.contain),
                       ))
                   .toList(),
             ),
