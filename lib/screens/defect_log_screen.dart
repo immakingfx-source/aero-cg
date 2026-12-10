@@ -7,6 +7,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 import '../models/inspection.dart';
 import '../models/my_aircraft.dart';
+import '../models/weight_summary.dart';
 import '../theme/app_theme.dart';
 import '../viewmodels/inspection_viewmodel.dart';
 
@@ -76,42 +77,27 @@ class _DefectLogView extends StatelessWidget {
           if (vm.loading) {
             return const Center(child: CircularProgressIndicator());
           }
-          if (vm.items.isEmpty) {
-            return const Center(
-              child: Padding(
-                padding: EdgeInsets.all(28),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.fact_check_outlined,
-                        size: 56, color: AppColors.silverDim),
-                    SizedBox(height: 14),
-                    Text('Замечаний пока нет',
-                        style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w700)),
-                    SizedBox(height: 6),
-                    Text(
-                      'Добавьте запись текстом, голосом или с фото.\n'
-                      'Кнопка PDF соберёт отчёт для владельца.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: 13,
-                          color: AppColors.silverDim,
-                          height: 1.4),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }
+          // Шапка будущего отчёта висит сверху всегда — и когда замечаний
+          // ещё нет, и когда они уже добавлены. Данные борта и весовая
+          // сводка берутся из тех же источников, что и в PDF, поэтому
+          // предпросмотр не расходится с документом.
+          final empty = vm.items.isEmpty;
 
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-            itemCount: vm.items.length + 1,
+            itemCount: empty ? 3 : vm.items.length + 2,
             separatorBuilder: (_, __) => const SizedBox(height: 10),
             itemBuilder: (context, i) {
-              if (i == 0) return _SummaryBar(vm: vm);
-              final item = vm.items[i - 1];
+              if (i == 0) {
+                return _ReportHeaderCard(
+                  aircraft: vm.aircraft,
+                  weights: vm.weights,
+                  onRefresh: vm.refreshWeights,
+                );
+              }
+              if (i == 1) return _SummaryBar(vm: vm);
+              if (empty) return const _EmptyHint();
+              final item = vm.items[i - 2];
               return _InspectionCard(
                 item: item,
                 onDelete: () => vm.remove(item),
@@ -130,6 +116,248 @@ class _DefectLogView extends StatelessWidget {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(vm.error!)));
     }
+  }
+}
+
+/// Шапка будущего PDF прямо на экране осмотра.
+///
+/// Повторяет блок `_header` из PdfService: те же поля, тот же порядок,
+/// та же весовая сводка. Если менять одно — менять и другое, иначе
+/// предпросмотр начнёт врать.
+class _ReportHeaderCard extends StatelessWidget {
+  final MyAircraft aircraft;
+  final Map<String, String> weights;
+  final Future<void> Function() onRefresh;
+
+  const _ReportHeaderCard({
+    required this.aircraft,
+    required this.weights,
+    required this.onRefresh,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final weightLines = formatWeightSummary(weights);
+    final stamp = _fmt(DateTime.now());
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.panel,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'ОТЧЁТ ОБ ОСМОТРЕ',
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.silverDim.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(5),
+                  border: Border.all(
+                    color: AppColors.silverDim.withValues(alpha: 0.4),
+                  ),
+                ),
+                child: const Text(
+                  'ПРЕДПРОСМОТР',
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.7,
+                    color: AppColors.silverDim,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _HeaderRow('Борт', aircraft.registration),
+                    _HeaderRow('Тип', aircraft.typeName),
+                    _HeaderRow('Плечи', aircraft.armSource),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _HeaderRow('Дата', stamp),
+                    _HeaderRow('MTOW', '${aircraft.mtow.toStringAsFixed(0)} кг'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+          Divider(color: AppColors.line, height: 1, thickness: 1),
+          const SizedBox(height: 12),
+
+          Row(
+            children: [
+              const Text(
+                'ВЕСОВАЯ СВОДКА',
+                style: TextStyle(
+                  fontSize: 10,
+                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.silverDim,
+                ),
+              ),
+              const Spacer(),
+              // Позволяет подтянуть свежие веса, не перезаходя на экран.
+              InkResponse(
+                onTap: onRefresh,
+                radius: 18,
+                child: const Padding(
+                  padding: EdgeInsets.all(4),
+                  child: Icon(Icons.refresh,
+                      size: 16, color: AppColors.silverDim),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+
+          if (weightLines.isEmpty)
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.panelAlt,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: AppColors.amber.withValues(alpha: 0.45),
+                ),
+              ),
+              child: const Text(
+                'Весовые данные не внесены.\n'
+                'Взвесьте борт на экране борта — сводка появится здесь '
+                'и попадёт в отчёт.',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.amber,
+                  height: 1.35,
+                ),
+              ),
+            )
+          else
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.panelAlt,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppColors.line),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final line in weightLines)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 3),
+                      child: Text(
+                        '• $line',
+                        style: const TextStyle(fontSize: 12, height: 1.35),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Строка «Ключ: значение» для шапки отчёта.
+class _HeaderRow extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _HeaderRow(this.label, this.value);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 3),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: '$label: ',
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.silverDim,
+              ),
+            ),
+            TextSpan(
+              text: value,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.silver,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Подсказка вместо списка, когда замечаний ещё нет.
+class _EmptyHint extends StatelessWidget {
+  const _EmptyHint();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 12),
+      child: Column(
+        children: const [
+          Icon(Icons.fact_check_outlined,
+              size: 48, color: AppColors.silverDim),
+          SizedBox(height: 12),
+          Text('Замечаний пока нет',
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          SizedBox(height: 6),
+          Text(
+            'Добавьте запись текстом, голосом или с фото.\n'
+            'Кнопка PDF соберёт отчёт для владельца.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              color: AppColors.silverDim,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -280,6 +508,10 @@ class _InspectionCard extends StatelessWidget {
     return '${two(d.day)}.${two(d.month)}.${d.year} ${two(d.hour)}:${two(d.minute)}';
   }
 }
+
+/// Формат даты как в PDF (`_stamp` в PdfService), чтобы шапка на экране
+/// и документ показывали время одинаково.
+String _fmt(DateTime d) => _InspectionCard._fmt(d);
 
 /// Форма добавления и редактирования.
 class _AddDefectSheet extends StatefulWidget {

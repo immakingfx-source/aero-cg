@@ -20,11 +20,12 @@ class PdfService {
     return _font!;
   }
 
-  /// Строит PDF. Принимает список весовых сводок [weights].
+  /// Строит PDF. Принимает весовую сводку [weights]:
+  /// {тип взвешивания: 'Вес: … кг, ЦТ: … % САХ.'}.
   Future<Uint8List> buildReport({
     required MyAircraft aircraft,
     required List<Inspection> inspections,
-    required List<String> weights, // <-- ДОБАВЛЕНО
+    required Map<String, String> weights,
     String engineer = 'Авиаинженер',
   }) async {
     final font = await _loadFont();
@@ -54,46 +55,59 @@ class PdfService {
             style: pw.TextStyle(fontSize: 8, color: PdfColors.grey600),
           ),
         ),
-        build: (context) => [
-          _header(aircraft),
-          pw.SizedBox(height: 14),
+        build: (context) {
+          // Строки сводки берём из общего форматтера: то же самое
+          // видит инженер в шапке на экране осмотра.
+          final weightLines = formatWeightSummary(weights);
+          return [
+            _header(aircraft),
+            pw.SizedBox(height: 14),
 
-          // === БЛОК ВЕСОВОЙ СВОДКИ ===
-          if (weights.isNotEmpty) ...[
-            pw.Container(
-              padding: const pw.EdgeInsets.all(10),
-              decoration: pw.BoxDecoration(
-                color: PdfColors.grey100,
-                borderRadius: pw.BorderRadius.circular(4),
-                border: pw.Border.all(color: PdfColors.grey300, width: 0.5),
-              ),
-              child: pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
-                  pw.Text('ВЕСОВАЯ СВОДКА',
-                      style: pw.TextStyle(
-                          fontWeight: pw.FontWeight.bold, fontSize: 11)),
-                  pw.SizedBox(height: 6),
-                  ...weights.map((w) => pw.Padding(
-                        padding: const pw.EdgeInsets.only(bottom: 2),
-                        child: pw.Text('• $w',
-                            style: const pw.TextStyle(fontSize: 10)),
-                      )),
-                ],
-              ),
-            ),
-            pw.SizedBox(height: 16),
-          ],
-
-          _summary(inspections),
-          pw.SizedBox(height: 16),
-          if (inspections.isEmpty)
-            pw.Text('Замечаний нет.', style: const pw.TextStyle(fontSize: 11))
-          else
-            ...inspections.asMap().entries.map(
-                  (e) => _defectCard(e.value, images[e.value.id] ?? const []),
+            // === БЛОК ВЕСОВОЙ СВОДКИ ===
+            if (weightLines.isNotEmpty) ...[
+              pw.Container(
+                padding: const pw.EdgeInsets.all(10),
+                decoration: pw.BoxDecoration(
+                  color: PdfColors.grey100,
+                  borderRadius: pw.BorderRadius.circular(4),
+                  border: pw.Border.all(color: PdfColors.grey300, width: 0.5),
                 ),
-        ],
+                child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    pw.Text(
+                      'ВЕСОВАЯ СВОДКА',
+                      style: pw.TextStyle(
+                        fontWeight: pw.FontWeight.bold,
+                        fontSize: 11,
+                      ),
+                    ),
+                    pw.SizedBox(height: 6),
+                    ...weightLines.map(
+                      (w) => pw.Padding(
+                        padding: const pw.EdgeInsets.only(bottom: 2),
+                        child: pw.Text(
+                          '• $w',
+                          style: const pw.TextStyle(fontSize: 10),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              pw.SizedBox(height: 16),
+            ],
+
+            _summary(inspections),
+            pw.SizedBox(height: 16),
+            if (inspections.isEmpty)
+              pw.Text('Замечаний нет.', style: const pw.TextStyle(fontSize: 11))
+            else
+              ...inspections.asMap().entries.map(
+                (e) => _defectCard(e.value, images[e.value.id] ?? const []),
+              ),
+          ];
+        },
       ),
     );
 
@@ -103,13 +117,13 @@ class PdfService {
   Future<void> shareReport({
     required MyAircraft aircraft,
     required List<Inspection> inspections,
-    required List<String> weights, // <-- ДОБАВЛЕНО
+    required Map<String, String> weights,
     String engineer = 'Авиаинженер',
   }) async {
     final bytes = await buildReport(
       aircraft: aircraft,
       inspections: inspections,
-      weights: weights, // <-- ПЕРЕДАЕМ
+      weights: weights,
       engineer: engineer,
     );
     final safeReg = aircraft.registration.replaceAll(RegExp(r'[^\w\-]+'), '_');
@@ -119,40 +133,41 @@ class PdfService {
     );
   }
 
-    pw.Widget _header(MyAircraft ac) => pw.Column(
-        crossAxisAlignment: pw.CrossAxisAlignment.start,
+  pw.Widget _header(MyAircraft ac) => pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.start,
+    children: [
+      pw.Text(
+        'ОТЧЁТ ОБ ОСМОТРЕ',
+        style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+      ),
+      pw.SizedBox(height: 6),
+      pw.Row(
         children: [
-          pw.Text('ОТЧЁТ ОБ ОСМОТРЕ',
-              style: pw.TextStyle(
-                  fontSize: 18, fontWeight: pw.FontWeight.bold)),
-          pw.SizedBox(height: 6),
-          pw.Row(
-            children: [
-              pw.Expanded(
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    _kv('Борт', ac.registration),
-                    _kv('Тип', ac.typeName),
-                    _kv('Плечи', ac.armSource),
-                  ],
-                ),
-              ),
-              pw.Expanded(
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    _kv('Дата', _stamp(DateTime.now())), // Дата осталась
-                    _kv('MTOW', '${ac.mtow.toStringAsFixed(0)} кг'),
-                  ],
-                ),
-              ),
-            ],
+          pw.Expanded(
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                _kv('Борт', ac.registration),
+                _kv('Тип', ac.typeName),
+                _kv('Плечи', ac.armSource),
+              ],
+            ),
           ),
-          pw.SizedBox(height: 8),
-          pw.Divider(color: PdfColors.grey400, thickness: 0.6),
+          pw.Expanded(
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                _kv('Дата', _stamp(DateTime.now())), // Дата осталась
+                _kv('MTOW', '${ac.mtow.toStringAsFixed(0)} кг'),
+              ],
+            ),
+          ),
         ],
-      );
+      ),
+      pw.SizedBox(height: 8),
+      pw.Divider(color: PdfColors.grey400, thickness: 0.6),
+    ],
+  );
 
   pw.Widget _summary(List<Inspection> items) {
     final critical = items.where((e) => e.severity == 'critical').length;
@@ -166,18 +181,24 @@ class PdfService {
       child: pw.Row(
         mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
         children: [
-          pw.Text('Всего замечаний: ${items.length}',
-              style: const pw.TextStyle(fontSize: 10)),
-          pw.Text('Критичных: $critical',
-              style: pw.TextStyle(fontSize: 10, color: PdfColors.red800)),
-          pw.Text('Внимание: $warning',
-              style: pw.TextStyle(fontSize: 10, color: PdfColors.orange800)),
+          pw.Text(
+            'Всего замечаний: ${items.length}',
+            style: const pw.TextStyle(fontSize: 10),
+          ),
+          pw.Text(
+            'Критичных: $critical',
+            style: pw.TextStyle(fontSize: 10, color: PdfColors.red800),
+          ),
+          pw.Text(
+            'Внимание: $warning',
+            style: pw.TextStyle(fontSize: 10, color: PdfColors.orange800),
+          ),
         ],
       ),
     );
   }
 
-    pw.Widget _defectCard(Inspection item, List<pw.ImageProvider> images) {
+  pw.Widget _defectCard(Inspection item, List<pw.ImageProvider> images) {
     final color = switch (item.severity) {
       'critical' => PdfColors.red700,
       'warning' => PdfColors.orange700,
@@ -209,15 +230,24 @@ class PdfService {
           pw.Row(
             children: [
               pw.Container(
-                padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                padding: const pw.EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 2,
+                ),
                 decoration: pw.BoxDecoration(
                   color: color,
                   borderRadius: pw.BorderRadius.circular(3),
                 ),
-                child: pw.Text(label, style: pw.TextStyle(fontSize: 7, color: PdfColors.white)),
+                child: pw.Text(
+                  label,
+                  style: pw.TextStyle(fontSize: 7, color: PdfColors.white),
+                ),
               ),
               pw.SizedBox(width: 8),
-              pw.Text(_stamp(item.date), style: pw.TextStyle(fontSize: 9, color: PdfColors.grey600)),
+              pw.Text(
+                _stamp(item.date),
+                style: pw.TextStyle(fontSize: 9, color: PdfColors.grey600),
+              ),
             ],
           ),
           pw.SizedBox(height: 8),
@@ -243,7 +273,10 @@ class PdfService {
 
               // 2. Центральная колонка: Текст
               pw.Expanded(
-                child: pw.Text(item.text, style: const pw.TextStyle(fontSize: 11)),
+                child: pw.Text(
+                  item.text,
+                  style: const pw.TextStyle(fontSize: 11),
+                ),
               ),
               pw.SizedBox(width: 10),
 
@@ -258,7 +291,10 @@ class PdfService {
                     ),
                   ),
                   pw.SizedBox(height: 2),
-                  pw.Text('Испр.', style: pw.TextStyle(fontSize: 7, color: PdfColors.grey600)),
+                  pw.Text(
+                    'Испр.',
+                    style: pw.TextStyle(fontSize: 7, color: PdfColors.grey600),
+                  ),
                 ],
               ),
             ],
@@ -269,13 +305,13 @@ class PdfService {
   }
 
   pw.Widget _kv(String key, String value) => pw.Padding(
-        padding: const pw.EdgeInsets.only(bottom: 2),
-        child: pw.Text('$key: $value',
-            style: const pw.TextStyle(fontSize: 10)),
-      );
+    padding: const pw.EdgeInsets.only(bottom: 2),
+    child: pw.Text('$key: $value', style: const pw.TextStyle(fontSize: 10)),
+  );
 
   Future<Map<String, List<pw.ImageProvider>>> _loadPhotos(
-      List<Inspection> items) async {
+    List<Inspection> items,
+  ) async {
     final result = <String, List<pw.ImageProvider>>{};
     for (final item in items) {
       final list = <pw.ImageProvider>[];

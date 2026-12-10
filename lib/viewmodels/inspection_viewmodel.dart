@@ -25,7 +25,12 @@ class InspectionViewModel extends ChangeNotifier {
   bool _exporting = false;
   String? _error;
 
+  /// Весовая сводка борта: {тип взвешивания: строка}. Грузится один раз
+  /// вместе с журналом, чтобы шапка на экране и PDF показывали одно и то же.
+  Map<String, String> _weights = const {};
+
   List<Inspection> get items => _items;
+  Map<String, String> get weights => _weights;
   bool get loading => _loading;
   bool get submitting => _submitting;
   bool get exporting => _exporting;
@@ -39,6 +44,13 @@ class InspectionViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       _items = await _repo.listFor(aircraft.id);
+      // Веса читаем тем же заходом. Ошибка чтения весов не должна ронять
+      // журнал: без сводки отчёт собрать можно, без замечаний — нет.
+      try {
+        _weights = await _aircraftRepo.getWeightsForReport(aircraft.id);
+      } catch (_) {
+        _weights = const {};
+      }
       _error = null;
     } catch (e) {
       _error = 'Не удалось прочитать журнал: $e';
@@ -46,6 +58,28 @@ class InspectionViewModel extends ChangeNotifier {
       _loading = false;
       notifyListeners();
     }
+  }
+
+  /// Перечитывает весовую сводку: пользователь мог взвесить борт, вернувшись
+  /// с другого экрана, и шапка должна обновиться без перезапуска.
+  Future<void> refreshWeights() async {
+    try {
+      final fresh = await _aircraftRepo.getWeightsForReport(aircraft.id);
+      if (!_mapEquals(fresh, _weights)) {
+        _weights = fresh;
+        notifyListeners();
+      }
+    } catch (_) {
+      // Молча: старая сводка остаётся на экране.
+    }
+  }
+
+  static bool _mapEquals(Map<String, String> a, Map<String, String> b) {
+    if (a.length != b.length) return false;
+    for (final entry in a.entries) {
+      if (b[entry.key] != entry.value) return false;
+    }
+    return true;
   }
 
   Future<bool> add({
@@ -91,14 +125,13 @@ class InspectionViewModel extends ChangeNotifier {
     _error = null;
     notifyListeners();
     try {
-      // Получаем веса перед генерацией PDF
-      final weightsMap = await _aircraftRepo.getWeightsForReport(aircraft.id);
-      final weightsList = weightsMap.values.toList();
+      // Перечитываем веса: за время работы с журналом борт могли взвесить.
+      await refreshWeights();
 
       await _pdf.shareReport(
-       aircraft: aircraft, 
-       inspections: _items,
-       weights: weightsList,
+        aircraft: aircraft,
+        inspections: _items,
+        weights: _weights,
       );
     } catch (e) {
       _error = 'Не удалось сформировать PDF: $e';
