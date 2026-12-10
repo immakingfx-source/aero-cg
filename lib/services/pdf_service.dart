@@ -8,6 +8,7 @@ import 'package:printing/printing.dart';
 
 import '../models/inspection.dart';
 import '../models/my_aircraft.dart';
+import '../models/weight_summary.dart';
 
 /// Сборка PDF-отчёта по осмотру и системный диалог «Поделиться».
 class PdfService {
