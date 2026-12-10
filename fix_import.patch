@@ -1,0 +1,12 @@
+diff --git a/lib/services/pdf_service.dart b/lib/services/pdf_service.dart
+index 9ed59b0..500e948 100644
+--- a/lib/services/pdf_service.dart
++++ b/lib/services/pdf_service.dart
+@@ -8,6 +8,7 @@ import 'package:printing/printing.dart';
+ 
+ import '../models/inspection.dart';
+ import '../models/my_aircraft.dart';
++import '../models/weight_summary.dart';
+ 
+ /// Сборка PDF-отчёта по осмотру и системный диалог «Поделиться».
+ class PdfService {
