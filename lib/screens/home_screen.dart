@@ -70,13 +70,13 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           }
           if (vm.isEmpty) {
-            return _Message(
+            return const _Message(
               icon: Icons.flight_takeoff,
               title: 'Парк пуст',
               subtitle:
                   'Добавьте борт из базы шаблонов или создайте «Неизвестный борт» '
                   'и откалибруйте его вручную.',
-              action: ('Добавить борт', _openAddSheet),
+              
             );
           }
 
